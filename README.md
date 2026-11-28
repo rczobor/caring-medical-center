@@ -61,6 +61,26 @@ pnpm test     # build, then Playwright tests
   are built from it.
 - `worker/` is the script behind `/api/*` (the contact form).
 
+## CMS sign-in
+
+Editors sign in to `/admin` with GitHub through
+[sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth), a separate Worker in
+the same Cloudflare account. Its URL is `backend.base_url` in `public/admin/config.yml`.
+To set it up again:
+
+1. Deploy the `sveltia-cms-auth` Worker (its README has a deploy button). If its URL
+   differs from `backend.base_url`, update that and deploy the site.
+2. Register a GitHub App, not an OAuth app: callback URL `<worker URL>/callback`,
+   repository permissions Contents and Pull requests read and write, webhook off,
+   user token expiry on. Install it on this repository only, so a signed-in editor's
+   token reaches nothing else.
+3. In the Worker's Cloudflare settings, set `GITHUB_CLIENT_ID` (text),
+   `GITHUB_CLIENT_SECRET` (secret) and `ALLOWED_DOMAINS` (the hostname in `site_url`
+   in the same config). The Worker hands a token only to a page on an allowed hostname.
+
+An editor needs a GitHub account with write access to this repository: add them under
+Settings → Collaborators. On their first sign-in GitHub asks them to authorize the app.
+
 ## Content and licence
 
 The texts, photos, logo and price lists belong to Caring Medical Center and are not
