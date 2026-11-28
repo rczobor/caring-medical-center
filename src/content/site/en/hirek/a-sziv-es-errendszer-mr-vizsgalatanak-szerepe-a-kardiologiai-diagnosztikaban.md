@@ -1,6 +1,8 @@
 ---
-title: The role of cardiovascular MRI in cardiac diagnostics – Caring Medical Center
 translationKey: a-sziv-es-errendszer-mr-vizsgalatanak-szerepe-a-kardiologiai-diagnosztikaban
+aliases:
+  - /en/hirek/cardiovascular-mri-in-cardiac-diagnostics
+title: The role of cardiovascular MRI in cardiac diagnostics – Caring Medical Center
 heading: The role of cardiovascular MRI in cardiac diagnostics
 date: 2023-09-11
 ---
