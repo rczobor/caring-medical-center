@@ -44,7 +44,7 @@ for (const route of routes) {
       expect(await page.context().cookies()).toEqual([]);
     });
 
-    for (const width of [390, 768, 1280, 1440]) {
+    for (const width of [360, 390, 768, 1280, 1440]) {
       test(`fits a ${width}px viewport`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(route);
@@ -60,6 +60,30 @@ for (const route of routes) {
           .boundingBox();
         expect(book).not.toBeNull();
         expect(book!.x + book!.width).toBeLessThanOrEqual(width);
+
+        const layout = await page.evaluate(() => {
+          const shown = (el: Element) => el.getBoundingClientRect().width > 0;
+          return {
+            // A phone number is one fact, so it never breaks across lines.
+            brokenNumbers: [...document.querySelectorAll('a[href^="tel:"]')].filter((a) => shown(a) && a.getClientRects().length > 1).map((a) => a.textContent!.trim()),
+            // The header's actions are one row of 44 px targets.
+            headerActions: [...document.querySelectorAll('header :is(a, button).rounded-full')].filter(shown).map((a) => Math.round(a.getBoundingClientRect().height)),
+            // Every control is on screen. A clipping parent (the hero) hides overflow from the
+            // page-width check above, so a cut-off button needs its own check.
+            offscreen: [...document.querySelectorAll('a, button, input, summary')]
+              .filter((el) => shown(el) && !(el.closest('details:not([open])') && el.tagName !== 'SUMMARY'))
+              .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
+              .map((el) => (el.textContent || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 30)),
+            // Long running text stays near 75 characters a line.
+            wideParagraphs: [...document.querySelectorAll('main p')]
+              .filter((p) => p.textContent!.trim().length > 200 && p.getBoundingClientRect().width > 36 * 16 + 1)
+              .map((p) => p.textContent!.trim().slice(0, 40)),
+          };
+        });
+        expect(layout.offscreen).toEqual([]);
+        expect(layout.brokenNumbers).toEqual([]);
+        expect(layout.headerActions.filter((h) => h !== 44)).toEqual([]);
+        expect(layout.wideParagraphs).toEqual([]);
       });
     }
   });
@@ -130,6 +154,47 @@ test('structured data parses on every page, and the home page describes every cl
   expect(graph.filter((e) => e['@type'] === 'MedicalClinic').map(({ name, telephone }) => ({ name, phone: telephone }))).toEqual(
     clinics.map(({ name, phone }) => ({ name, phone })),
   );
+});
+
+// The way to book is one step away at the end of every page. Home is the exception:
+// it ends on its own contact section, with each clinic's call button beside the form.
+test('every page but home ends on the closing booking band, 404 included', () => {
+  const others = [...routes.filter((r) => r !== '/' && r !== '/en'), '/404'];
+  const ending = (route: string) => {
+    const $ = load(readFileSync(route === '/404' ? path.join(DIST, '404.html') : fileFor(route), 'utf8'));
+    // The phone booking bar is fixed to the screen's bottom edge, so it doesn't count as the page's end.
+    return $('main').children().not('script, [data-booking-bar]').last();
+  };
+  expect(others.filter((r) => !ending(r).is('section[aria-labelledby="zaro-foglalas"]'))).toEqual([]);
+});
+
+// One label per booking intent: "Időpontfoglalás" leads to the page's own booking panel
+// or the contact page, "Online foglalás" opens a clinic's booking system. Markdown copy
+// is left out: editors write it in the CMS, and some of it still breaks this.
+test('booking buttons keep one label per intent', () => {
+  const mixed: string[] = [];
+  for (const route of routes) {
+    const $ = load(readFileSync(fileFor(route), 'utf8'));
+    $('a')
+      .not('.copy a')
+      .each((_, a) => {
+        const label = $(a).text().replace(/\s+/g, ' ').trim();
+        const external = /^https?:\/\//.test($(a).attr('href') ?? '');
+        if (/^(Online foglalás|Book online)$/.test(label) && !external) mixed.push(`${route}: ${label} → ${$(a).attr('href')}`);
+        if (/^(Időpontfoglalás|Book an appointment)$/.test(label) && external) mixed.push(`${route}: ${label} → ${$(a).attr('href')}`);
+      });
+  }
+  expect(mixed).toEqual([]);
+});
+
+test('every article links back to the news index', () => {
+  const articles = routes.filter((r) => /^\/(hirek|en\/news)\/./.test(r));
+  expect(articles.length).toBeGreaterThan(0);
+  const stranded = articles.filter((r) => {
+    const $ = load(readFileSync(fileFor(r), 'utf8'));
+    return !$(`main a[href="${r.startsWith('/en/') ? '/en/news' : '/hirek'}"]`).length;
+  });
+  expect(stranded).toEqual([]);
 });
 
 test('every page has its own title and description', () => {

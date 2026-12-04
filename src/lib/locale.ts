@@ -1,7 +1,7 @@
 /**
  * The site's two languages. Hungarian pages sit at the root; the English pages live
  * under /en with English slugs. Content files hold a page's copy in one language each:
- * the English ones sit in an `en/` folder beside the Hungarian ones (see src/content/README.md).
+ * the English ones sit in an `en/` folder beside the Hungarian ones.
  */
 export type Locale = 'hu' | 'en';
 

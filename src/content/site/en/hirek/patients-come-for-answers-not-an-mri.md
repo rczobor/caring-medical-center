@@ -1,7 +1,7 @@
 ---
-title: '“Patients come to us not for an MRI, but for answers” – Caring Medical Center'
+title: “Patients come to us not for an MRI, but for answers” – Caring Medical Center
 translationKey: hozzank-nem-mr-re-hanem-valaszert-erkeznek-a-betegek
-heading: '“Patients come to us not for an MRI, but for answers”'
+heading: “Patients come to us not for an MRI, but for answers”
 image: '@assets/site/JfDI4kNTIqQWgKaueDkum7g9os.jpg'
 imageAlt: ''
 date: 2026-01-23

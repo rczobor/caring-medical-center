@@ -1,7 +1,7 @@
 ---
 title: Caring Medical Buda – Introduction | Radiology diagnostics in Buda
 translationKey: caringmedical-buda-bemutato
-description: 'Introducing Caring Medical Buda: modern MRI and radiology diagnostics, fast booking and specialist support at Caring Medical Center''s center in Buda.'
+description: "Introducing Caring Medical Buda: modern MRI and radiology diagnostics, fast booking and specialist support at Caring Medical Center's center in Buda."
 heading: Caring Medical Buda
 image: '@assets/site/buda-aula.jpg'
 imageAlt: The lobby of Szent Magdolna Private Hospital

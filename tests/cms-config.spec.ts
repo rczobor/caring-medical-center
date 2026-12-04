@@ -6,7 +6,7 @@
 import { expect, test } from '@playwright/test';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 
 type Field = {
   name: string;
@@ -192,6 +192,19 @@ test('image paths match each collection’s media settings', () => {
     ];
   });
   expect(problems).toEqual([]);
+});
+
+// The CMS rewrites a whole file on every save: two-space indents, no line wrapping,
+// single quotes only where YAML needs quotes, and no comments. A file in any other
+// shape would come back reformatted, burying the edit in an unrelated diff, and its
+// comments would be lost, so the files carry none.
+test('every file the CMS saves is already in the shape it writes', () => {
+  const reshaped = documents.filter((d) => {
+    const text = readFileSync(path.join(ROOT, d.file), 'utf8');
+    const yaml = d.body === undefined ? text : text.split(/^---$/m)[1]!.replace(/^\n/, '');
+    return stringify(parse(yaml), { lineWidth: 0, singleQuote: true }) !== yaml;
+  });
+  expect(reshaped.map((d) => d.file)).toEqual([]);
 });
 
 /** A document's value at a dotted path of top-level and object fields. */

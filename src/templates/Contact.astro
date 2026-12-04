@@ -83,13 +83,13 @@ const clinics = (await getCollection('clinics')).sort(byPosition);
                   {clinic.address.postalCode} {clinic.address.city}, {clinic.address.street}
                 </p>
                 <p class="tabular-nums">
-                  <a href={`tel:${clinic.phone}`} class="underline underline-offset-4">
+                  <a href={`tel:${clinic.phone}`} class="whitespace-nowrap underline underline-offset-4">
                     {formatPhone(clinic.phone)}
                   </a>
                   {clinic.otherPhone && (
                     <>
                       {', '}
-                      <a href={`tel:${clinic.otherPhone}`} class="underline underline-offset-4">
+                      <a href={`tel:${clinic.otherPhone}`} class="whitespace-nowrap underline underline-offset-4">
                         {formatPhone(clinic.otherPhone)}
                       </a>
                     </>

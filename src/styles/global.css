@@ -167,9 +167,12 @@
   .copy ul:has(> li > :is(h2, h3)) img {
     @apply aspect-[4/3] max-w-none object-cover;
   }
-  /* Card titles are small: Source Sans 3, like news card titles, whose word spaces hold at 16 px. */
+  /*
+   * Card titles are small: Source Sans 3, like news card titles, whose word spaces hold at 16 px.
+   * A long compound word may break, since two cards a row on a phone are narrower than it.
+   */
   .copy ul:has(> li > :is(h2, h3)) :is(h2, h3) {
-    @apply mt-3 font-sans text-base leading-snug font-bold tracking-normal sm:text-lg;
+    @apply mt-3 font-sans text-base leading-snug font-bold tracking-normal wrap-break-word sm:text-lg;
   }
   .copy ul:has(> li > :is(h2, h3)) :is(h2, h3) a {
     @apply text-ink;

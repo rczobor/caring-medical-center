@@ -11,7 +11,7 @@ A website for a Hungarian group of diagnostic, specialist and rehabilitation cli
 
 ## What it does
 
-- **211 pages in Hungarian and English.** MRI exam pages, specialties, rehabilitation,
+- **Over 200 pages in Hungarian and English.** MRI exam pages, specialties, rehabilitation,
   three clinics, doctors, price lists and news, with language versions linked by
   hreflang.
 - **Patients start from what hurts.** Complaint pages lead from the exam to the
@@ -56,7 +56,7 @@ pnpm test     # build, then Playwright tests
 ```
 
 - `src/content/` holds the pages, prices, clinics and doctors as Markdown and YAML;
-  `src/content/README.md` explains where each file comes from.
+  English copy sits in `en/` folders beside the Hungarian files.
 - `src/redirects.json` lists retired addresses and where each now lives; the redirects
   are built from it.
 - `worker/` is the script behind `/api/*` (the contact form).
