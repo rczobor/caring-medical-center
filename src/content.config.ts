@@ -21,8 +21,9 @@ const position = z.number().int();
 
 // Data shared by both languages (prices, clinics, doctors…) keeps its English text in an
 // `en` object on the same entry, so a number or a link can't differ between the two.
-// English Markdown and page copy live in files of their own under an `en/` folder; see
-// src/content/README.md.
+// English Markdown and page copy live in files of their own under an `en/` folder: page copy
+// under the Hungarian file's name, content and exam pages under an English name that becomes
+// the URL, with `translationKey` naming the Hungarian file.
 
 /** An English page's Hungarian original: that file's name, in the same folder. Hungarian pages have none. */
 const translationKey = z.string().regex(/^[a-z0-9-]+$/).optional();
@@ -78,7 +79,7 @@ const prices = defineCollection({
     huf: z.number().int().positive(),
     /** Price unit beyond the default per exam, e.g. "/óra". */
     unit: z.string().optional(),
-    /** Surcharges and add-ons, listed after the exams. */
+    /** Surcharges and add-ons, listed after the exams and never counted as a "from" price. */
     extra: z.boolean().default(false),
     en: z.strictObject({ name: z.string(), unit: z.string().optional() }).optional(),
     position,
@@ -143,6 +144,7 @@ const pages = defineCollection({
     description: z.string(),
     heading: z.string(),
     lead: z.string().optional(),
+    /** Shown with the MR price list, since it changes how those prices add up. */
     mrNote: z.string().optional(),
   }),
 });
@@ -243,7 +245,10 @@ const movewell = defineCollection({
     }),
 });
 
-/** Text shared by several pages, such as the booking deposit terms. */
+/**
+ * Text shared by several pages, such as the booking deposit terms. Exam and price pages
+ * show its `summary`; the contact page shows `lead`, `summary` and the body.
+ */
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: 'src/content/notes' }),
   schema: z.object({

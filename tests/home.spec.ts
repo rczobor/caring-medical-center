@@ -70,3 +70,20 @@ test("each clinic card's photo moves into its page", async ({ page }) => {
     expect(await transitionName(page.getByRole('main').getByRole('img').first())).toBe(name);
   }
 });
+
+// Photos on home are rectangles: a round crop reads as a template avatar, not a lit panel.
+for (const width of [390, 1280]) {
+  test(`no photo on the home page is cropped to a circle at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const round = await page.locator('main img').evaluateAll((imgs) =>
+      imgs
+        .filter((img) => {
+          const { width: w, height: h } = img.getBoundingClientRect();
+          return w > 0 && parseFloat(getComputedStyle(img).borderTopLeftRadius) >= Math.min(w, h) / 2 - 1;
+        })
+        .map((img) => img.getAttribute('src')),
+    );
+    expect(round).toEqual([]);
+  });
+}

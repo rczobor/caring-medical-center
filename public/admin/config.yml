@@ -8,7 +8,7 @@
 # same from any folder, so a page and its English copy one folder deeper share a path.
 #
 # English pages: each page's English copy is its own file in an en/ folder beside the
-# Hungarian one (src/content/README.md), and the editor shows the two as one entry
+# Hungarian one, and the editor shows the two as one entry
 # with a language switch. Shared values (image, doctors, booking panel…) are
 # `duplicate`: edited in Hungarian and copied to the English file on save.
 

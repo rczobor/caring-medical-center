@@ -18,7 +18,7 @@ const link = await linker(locale);
 
 <Base title={t.title} description={t.description} searchable={false}>
   <PageHero title={t.label}>
-    <form role="search" action={link('/kereses')} data-search data-ui={JSON.stringify(t.script)} class="mt-6 grid max-w-xl gap-2">
+    <form role="search" action={link('/kereses')} data-search data-ui={JSON.stringify(t.script)} class="mt-6 grid max-w-xl grid-cols-1 gap-2">
       <label for="kereses-mezo" class="font-bold">{t.question}</label>
       <div class="flex gap-3">
         <input

@@ -1,7 +1,7 @@
 ---
 title: Caring Medical Budaörs – Introduction | Modern MRI diagnostic center
 translationKey: budaorsi-bemutato
-description: 'Introducing Caring Medical Budaörs: next-generation MRI diagnostics, fast reporting and clinically focused exams at Caring Medical Center''s center in Budaörs.'
+description: "Introducing Caring Medical Budaörs: next-generation MRI diagnostics, fast reporting and clinically focused exams at Caring Medical Center's center in Budaörs."
 heading: Caring Medical Budaörs
 image: '@assets/site/budaors-varo.jpg'
 imageAlt: The bright waiting room at Caring Medical Budaörs

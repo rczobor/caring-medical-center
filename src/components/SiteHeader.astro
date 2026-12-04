@@ -26,9 +26,9 @@ const language = t.otherLanguage;
 ---
 
 <header class="relative z-20 border-b border-line bg-paper">
-  <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 lg:gap-8">
+  <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-3 sm:gap-3 lg:gap-8">
     <a href={link('/')} class="shrink-0">
-      <Image src={logo} alt={t.header.logoAlt} height={56} class="h-12 w-auto lg:h-14" />
+      <Image src={logo} alt={t.header.logoAlt} height={56} class="h-10 w-auto sm:h-12 lg:h-14" />
     </a>
     <nav aria-label={t.header.nav} class="ml-auto hidden lg:block">
       <ul class="flex gap-5 font-medium whitespace-nowrap xl:gap-7">
@@ -66,7 +66,7 @@ const language = t.otherLanguage;
     <a
       href={inPageBooking ? '#foglalas' : link('/kapcsolat')}
       class:list={[
-        'ml-auto h-11 shrink-0 items-center rounded-full bg-gold px-4 text-sm font-bold text-ink hover:brightness-95 lg:ml-0 lg:px-5',
+        'ml-auto h-11 shrink-0 items-center rounded-full bg-gold px-3 text-sm font-bold text-ink hover:brightness-95 sm:px-4 lg:ml-0 lg:px-5',
         inPageBooking ? 'hidden lg:inline-flex' : 'inline-flex',
       ]}
     >
