@@ -179,3 +179,15 @@ test('reduced motion stops the twinkle and the star', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(await running()).toBe(0);
 });
+
+test('a visitor can stop the snow and lights, and the choice holds on the next page', async ({ page }) => {
+  const states = () => page.locator('.hero :is(.bulb, .tree .ornament, .tree .star)').evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).animationPlayState))]);
+  await page.goto('/?season=christmas');
+  expect(await states()).toEqual(['running']);
+  await page.getByRole('button', { name: 'Hóesés megállítása' }).click();
+  expect(await states()).toEqual(['paused']);
+  await page.goto('/en?season=christmas');
+  expect(await states()).toEqual(['paused']);
+  await page.getByRole('button', { name: 'Start the snow' }).click();
+  expect(await states()).toEqual(['running']);
+});
