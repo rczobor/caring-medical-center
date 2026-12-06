@@ -15,8 +15,14 @@ interface Props {
   image?: { src: ImageMetadata; alt: string } | undefined;
   /** An index or tool page (prices, news, contact): a shorter photo strip on phones, so its list starts on the first screen. */
   short?: boolean;
+  /**
+   * The slot is an exam's fact block (ExamFacts). It holds more than the plain facts, so below
+   * desktop width the photo strip is shorter, and the padding is tighter: the block fits a phone's
+   * first screen, and the hero is no taller than with the plain facts.
+   */
+  factBlock?: boolean;
 }
-const { breadcrumbs, eyebrow, title, facts, image, short = false } = Astro.props;
+const { breadcrumbs, eyebrow, title, facts, image, short = false, factBlock = false } = Astro.props;
 // A dash between words stays with the word before it, so no line of a large title starts with one.
 const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
 ---
@@ -30,8 +36,15 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
 <div class="relative isolate overflow-hidden bg-night text-cream">
   {
     image && (
-      <div class:list={['relative sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]', short ? 'h-44' : 'h-52']}>
-        {/* The crop is the strip at its narrowest: a 320 px phone over the strip's 11rem or 13rem. */}
+      <div
+        class:list={[
+          'relative lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]',
+          // On a short phone the strip gives way, so the block's clinics clear the booking bar. It follows
+          // svh, which holds still while the browser's bars slide away; a height query would jump then.
+          factBlock ? 'h-40 max-sm:h-[clamp(5rem,100svh_-_34rem,10rem)] sm:h-52' : [short ? 'h-44' : 'h-52', 'sm:h-72'],
+        ]}
+      >
+        {/* The crop is the strip at its narrowest: a 320 px phone over the strip's 10rem, 11rem or 13rem. */}
         <Photo
           src={image.src}
           alt={image.alt}
@@ -41,13 +54,19 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
           fetchpriority="high"
           class:list={['size-full bg-night-raised object-cover', short ? 'object-[50%_20%] lg:object-[50%_35%]' : 'object-[50%_35%]']}
           style={photoTransition(image.src)}
-          crop={{ below: 1024, aspect: short ? 320 / 176 : 320 / 208, position: short ? '50% 20%' : '50% 35%', sizes: '100vw' }}
+          crop={{ below: 1024, aspect: 320 / (factBlock ? 160 : short ? 176 : 208), position: short ? '50% 20%' : '50% 35%', sizes: '100vw' }}
         />
         <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[3px] bg-gold lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[3px]" />
       </div>
     )
   }
-  <div class:list={['mx-auto max-w-6xl px-4 pt-6 pb-10', image ? 'lg:flex lg:min-h-[22rem] lg:items-center lg:py-14' : 'lg:pt-8 lg:pb-14']}>
+  <div
+    class:list={[
+      'mx-auto max-w-6xl px-4 pt-6',
+      factBlock ? 'pb-4' : 'pb-10',
+      image ? ['lg:flex lg:min-h-[22rem] lg:items-center', factBlock ? 'lg:py-12' : 'lg:py-14'] : 'lg:pt-8 lg:pb-14',
+    ]}
+  >
     <div class:list={[image ? 'lg:w-[52%] lg:pr-6' : 'max-w-3xl']}>
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
       {/* Search excerpts start at the title: the eyebrow repeats it, and the facts' cells run together. */}

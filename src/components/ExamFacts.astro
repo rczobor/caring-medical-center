@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { decisionFacts } from '../lib/catalog';
+import { splitName } from '../lib/clinic-map';
+import { localeOf } from '../lib/locale';
+import { ui } from '../lib/ui';
+
+interface Props {
+  service: CollectionEntry<'services'>;
+  /** The exam's price rows. Without any, the price is asked by phone. */
+  rows: CollectionEntry<'prices'>[];
+  /** The clinics that offer the exam. Each leads to its own row in the page's booking panel. */
+  bookings: { clinic: CollectionEntry<'clinics'> }[];
+}
+const { service, rows, bookings } = Astro.props;
+const locale = localeOf(Astro.url);
+const t = ui[locale];
+const facts = decisionFacts(service, rows, locale);
+---
+
+<!--
+  What a patient decides on, in one block in the hero (PageHero `factBlock`): the price first and
+  largest, then time, report and referral, then the clinics. Gold is a surface, so everything on
+  it is ink (9.0:1), focus rings included. Each fact is one row, label left and value right, so a
+  value never wraps or parts from its label.
+-->
+<dl data-pagefind-ignore class="mt-5 flow-root rounded-md bg-gold px-4 py-3 text-ink sm:px-5 sm:py-4 lg:mt-6">
+  {
+    facts.map(({ label, value }, i) => (
+      <div
+        class:list={[
+          'flex items-baseline justify-between gap-4',
+          // From tablet width the price stands beside the other facts. It floats, and each row
+          // (a flex box, as wide as its text at least) sits beside it only while it fits: a long
+          // price in a narrow hero sends the rows below it instead of pushing them out of the block.
+          i === 0 ? 'sm:float-left sm:mr-8 sm:block' : 'sm:min-w-max sm:max-lg:ml-auto sm:max-lg:max-w-[19rem]',
+        ]}
+      >
+        {/* Beside the rows, the price's label sits on the first row's line. */}
+        <dt class:list={['text-sm', i === 0 && 'sm:leading-[1.625rem]']}>{label}</dt>
+        <dd
+          class:list={[
+            'font-display font-semibold whitespace-nowrap tabular-nums',
+            i > 0
+              ? 'text-lg leading-[1.625rem]'
+              : rows.length
+                ? 'text-[clamp(1.75rem,8.5vw,2.125rem)] leading-[1.15] tracking-[-0.02em] sm:text-[clamp(1.875rem,3.1vw,2.5rem)]'
+                : 'text-xl leading-9',
+          ]}
+        >
+          {/* "Ask by phone" is an instruction, so it leads to the numbers, with a 44 px hit area. */}
+          {i === 0 && !rows.length ? (
+            <a href="#foglalas" class="relative underline underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2.5 hover:decoration-2 focus-visible:outline-ink">
+              {value}
+            </a>
+          ) : (
+            value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+  <div class="clear-both mt-2 border-t border-ink/20 pt-2 sm:mt-3 sm:flex sm:items-center sm:gap-4 sm:pt-3">
+    <dt class="text-sm whitespace-nowrap">{t.page.bookableHere}</dt>
+    <dd class="mt-1.5 min-w-0 flex-1 sm:mt-0">
+      {/*
+        One row of equal columns, however many clinics: a flex row that wraps would move a button
+        when the web font replaces the fallback, or on a 320 px phone. The labels shrink with a
+        narrow screen so three still fit, and wrap inside the button rather than be cut off.
+      */}
+      <ul class="grid auto-cols-[minmax(0,12rem)] grid-flow-col gap-2">
+        {
+          bookings.map(({ clinic }) => {
+            const { brand, short } = splitName(clinic.data.name);
+            return (
+              <li>
+                {/* The brand on a small line over the part that tells the clinics apart, as on the maps. */}
+                <a
+                  href={`#foglalas-${clinic.id}`}
+                  aria-label={t.bookingRow(clinic.data.name)}
+                  class="flex min-h-11 flex-col items-center justify-center rounded-md border border-ink/70 px-0.5 py-1 text-center hover:border-ink hover:bg-ink/5 focus-visible:outline-ink"
+                >
+                  {brand && <span class="text-[clamp(0.625rem,3.1vw,0.75rem)] leading-none">{brand} </span>}
+                  <span class="mt-0.5 flex flex-wrap items-center justify-center gap-x-1 text-[clamp(0.8125rem,4.11vw,1rem)] leading-none font-bold">
+                    {short}
+                    {/* Down: the booking panel is further down this page. */}
+                    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                      <path d="M6 1.5v9M2.5 7 6 10.5 9.5 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </dd>
+  </div>
+</dl>
