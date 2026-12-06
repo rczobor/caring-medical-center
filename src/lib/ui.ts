@@ -128,6 +128,8 @@ const hu = {
     moreQuotes: (n: number) => `További vélemények (${n})`,
     /** The quote marks around a testimonial. */
     quote: { open: '„', close: '”' },
+    /** The Christmas hero's button that stops and restarts the snow and the twinkling lights. */
+    motion: { pause: 'Hóesés megállítása', play: 'Hóesés indítása' },
   },
   contact: {
     crumb: 'Kapcsolat',
@@ -268,6 +270,7 @@ const en: Ui = {
     heroAlt: 'Our receptionist welcomes a patient',
     moreQuotes: (n) => `More reviews (${n})`,
     quote: { open: '“', close: '”' },
+    motion: { pause: 'Stop the snow', play: 'Start the snow' },
   },
   contact: {
     crumb: 'Contact',
