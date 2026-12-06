@@ -36,7 +36,13 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
 <div class="relative isolate overflow-hidden bg-night text-cream">
   {
     image && (
-      <div class:list={['relative lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]', factBlock ? 'h-40 sm:h-52' : [short ? 'h-44' : 'h-52', 'sm:h-72']]}>
+      <div
+        class:list={[
+          'relative lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]',
+          // On a short phone (320×568) the strip gives way, so the block's clinics clear the booking bar.
+          factBlock ? 'h-40 max-sm:[@media(max-height:37.5rem)]:h-20 sm:h-52' : [short ? 'h-44' : 'h-52', 'sm:h-72'],
+        ]}
+      >
         {/* The crop is the strip at its narrowest: a 320 px phone over the strip's 10rem, 11rem or 13rem. */}
         <Photo
           src={image.src}

@@ -26,6 +26,53 @@ test('an exam without a price says to ask by phone, and that leads to the bookin
   await expect(page.locator('#foglalas').getByRole('link', { name: /hívása$/ })).toHaveCount(mrClinics.length);
 });
 
+// The clinic buttons are one row of equal columns, whatever the font's metrics: a row that wrapped
+// put the clinics behind the booking bar at 320 px, and moved a button when the web font arrived.
+test('on narrow phones the clinics stay in one row of whole names, before the web font arrives too', async ({ page }) => {
+  const sizes = [
+    { width: 320, height: 568 },
+    { width: 360, height: 640 },
+  ];
+  const measure = async () => {
+    const seen = [];
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      seen.push(
+        await page.locator('dl', { has: page.getByText('Itt foglalható:') }).evaluate((block) => {
+          const buttons = [...block.querySelectorAll('li a')].map((a) => ({ a, box: a.getBoundingClientRect() }));
+          return {
+            rows: new Set(buttons.map(({ box }) => box.top)).size,
+            widths: new Set(buttons.map(({ box }) => Math.round(box.width))).size,
+            shortest: Math.min(...buttons.map(({ box }) => box.height)),
+            // A label that doesn't fit shrinks or wraps inside its button; it never pokes out of it.
+            cutOff: buttons.filter(({ a, box }) => [...a.querySelectorAll('span')].some((s) => s.getBoundingClientRect().left < box.left || s.getBoundingClientRect().right > box.right)).length,
+            clearOfBar: Math.max(...buttons.map(({ box }) => box.bottom)) <= document.querySelector('[data-booking-bar]')!.getBoundingClientRect().top,
+            blockHeight: block.getBoundingClientRect().height,
+          };
+        }),
+      );
+    }
+    return seen;
+  };
+  const webFonts = () => page.evaluate(async () => [...(await document.fonts.ready)].filter((f) => f.status === 'loaded').length);
+
+  await page.route(/\.woff2$/, (route) => route.abort());
+  await page.goto(knee);
+  expect(await webFonts()).toBe(0);
+  const fallback = await measure();
+
+  await page.unroute(/\.woff2$/);
+  await page.reload();
+  expect(await webFonts()).toBeGreaterThan(0);
+  const loaded = await measure();
+
+  for (const seen of [...fallback, ...loaded]) expect(seen).toMatchObject({ rows: 1, widths: 1, cutOff: 0 });
+  expect(Math.min(...[...fallback, ...loaded].map((seen) => seen.shortest))).toBeGreaterThanOrEqual(44);
+  // The block is as tall with either font, so the page below it doesn't move when the web font arrives.
+  expect(loaded.map((seen) => seen.blockHeight)).toEqual(fallback.map((seen) => seen.blockHeight));
+  expect(loaded.map((seen) => seen.clearOfBar)).toEqual([true, true]);
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
