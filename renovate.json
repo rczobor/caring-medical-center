@@ -15,6 +15,11 @@
       "groupName": "non-major dependencies"
     },
     {
+      "description": "astro check (@astrojs/check 0.9.12) refuses TypeScript 7. Remove once a release peers on it, or once the TS 7.1+ content mapper replaces astro check.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "description": "Overrides are workaround pins; pnpm-workspace.yaml says when to remove each.",
       "matchDepTypes": ["pnpm-workspace.overrides"],
       "enabled": false
