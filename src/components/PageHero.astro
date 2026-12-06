@@ -39,8 +39,9 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
       <div
         class:list={[
           'relative lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]',
-          // On a short phone (320×568) the strip gives way, so the block's clinics clear the booking bar.
-          factBlock ? 'h-40 max-sm:[@media(max-height:37.5rem)]:h-20 sm:h-52' : [short ? 'h-44' : 'h-52', 'sm:h-72'],
+          // On a short phone the strip gives way, so the block's clinics clear the booking bar. It follows
+          // svh, which holds still while the browser's bars slide away; a height query would jump then.
+          factBlock ? 'h-40 max-sm:h-[clamp(5rem,100svh_-_34rem,10rem)] sm:h-52' : [short ? 'h-44' : 'h-52', 'sm:h-72'],
         ]}
       >
         {/* The crop is the strip at its narrowest: a 320 px phone over the strip's 10rem, 11rem or 13rem. */}

@@ -73,6 +73,21 @@ test('on narrow phones the clinics stay in one row of whole names, before the we
   expect(loaded.map((seen) => seen.clearOfBar)).toEqual([true, true]);
 });
 
+// The photo strip shrinks with the screen's height, so the block stays above the fixed booking bar.
+test('on short phones the clinics stay clear of the booking bar, a two-line title included', async ({ page }) => {
+  for (const [width, height, exam] of [
+    [360, 640, '/mrvizsgalat/nyaki-gerinc-es-nyaki-lagyresz-mr'],
+    [375, 667, '/en/mri/cervical-spine-and-neck-mri'],
+    [320, 601, knee],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto(exam);
+    const clinics = (await page.locator('dl.bg-gold li a').last().boundingBox())!;
+    const bar = (await page.locator('[data-booking-bar]').boundingBox())!;
+    expect(clinics.y + clinics.height, `${exam} at ${width}×${height}`).toBeLessThanOrEqual(bar.y);
+  }
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
