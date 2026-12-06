@@ -8,7 +8,8 @@
  * `[data-snow-quiet]` copy fade to a third, so none sits on a letter like an accent mark.
  *
  * It costs battery, so it runs only while the hero is on screen and the tab is visible. With
- * reduced motion, at load or turned on mid-visit, it draws one still frame.
+ * reduced motion, at load or turned on mid-visit, it draws one still frame; so it does while the
+ * visitor has paused it (HolidayDecor's button).
  */
 
 interface Layer {
@@ -130,7 +131,11 @@ function makeSprite(kind: Layer['kind']) {
   return c;
 }
 
-export function startSnow(canvas: HTMLCanvasElement) {
+/**
+ * Starts the snow. It stands still under reduced motion or while the hero carries
+ * `data-motion-paused` (the pause button); call the returned function after changing that.
+ */
+export function startSnow(canvas: HTMLCanvasElement): (() => void) | undefined {
   const context = canvas.getContext('2d');
   const parent = canvas.parentElement;
   if (!context || !parent) return;
@@ -138,6 +143,7 @@ export function startSnow(canvas: HTMLCanvasElement) {
   const ctx: CanvasRenderingContext2D = context;
   const scene: HTMLElement = parent;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const isStill = () => motion.matches || scene.hasAttribute('data-motion-paused');
   const sprites = new Map(LAYERS.map((L) => [L, Array.from({ length: VARIANTS }, () => makeSprite(L.kind))]));
 
   let width = 0;
@@ -210,7 +216,7 @@ export function startSnow(canvas: HTMLCanvasElement) {
     height = h;
     if (changed || !flakes.length) populate();
     measure();
-    if (motion.matches) draw(performance.now());
+    if (isStill()) draw(performance.now());
   }
 
   function windAt(t: number) {
@@ -271,7 +277,7 @@ export function startSnow(canvas: HTMLCanvasElement) {
 
   function draw(now: number) {
     const t = now / 1000;
-    const still = motion.matches;
+    const still = isStill();
     const ramp = still ? 1 : clamp((t - rampStart) / 2.5, 0, 1);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -318,12 +324,12 @@ export function startSnow(canvas: HTMLCanvasElement) {
     draw(now);
     // Not left to the `change` listener below: while every frame reads `matches`, Chrome does
     // not send that event when the visitor turns reduced motion on.
-    if (!motion.matches) raf = requestAnimationFrame(tick);
+    if (!isStill()) raf = requestAnimationFrame(tick);
   }
 
   function run() {
     cancelAnimationFrame(raf);
-    if (motion.matches || !onScreen || document.hidden) return;
+    if (isStill() || !onScreen || document.hidden) return;
     last = performance.now();
     raf = requestAnimationFrame(tick);
   }
@@ -348,11 +354,13 @@ export function startSnow(canvas: HTMLCanvasElement) {
     run();
   }).observe(scene);
   document.addEventListener('visibilitychange', run);
-  motion.addEventListener('change', () => {
-    if (motion.matches) draw(performance.now());
+  const refresh = () => {
+    if (isStill()) draw(performance.now());
     run();
-  });
+  };
+  motion.addEventListener('change', refresh);
   rampStart = performance.now() / 1000;
   resize();
   run();
+  return refresh;
 }

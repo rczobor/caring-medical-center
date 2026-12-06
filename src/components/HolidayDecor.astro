@@ -6,9 +6,15 @@
  */
 import { isChristmas } from '../lib/season';
 import { season } from '../lib/season-colors';
+import { uiFor } from '../lib/ui';
+
+const { motion } = uiFor(Astro.url).home;
 
 // Sets the season on <html> by the date in Budapest; `?season=christmas|off` overrides it.
 const check = `if(!matchMedia('(forced-colors:active)').matches&&(${isChristmas})(new Date(),new URLSearchParams(location.search).get('season')))document.documentElement.dataset.season='christmas'`;
+
+// A pause saved earlier in the visit holds from the first paint, before the script at the bottom loads.
+const keepPaused = `try{if(sessionStorage.getItem('season-motion-paused')){const b=document.currentScript.previousElementSibling;b.parentElement.toggleAttribute('data-motion-paused',true);b.title=b.dataset.play;b.setAttribute('aria-label',b.dataset.play)}}catch{}`;
 
 // Red, gold, green and blue (shared with the tree), repeating along the string.
 const colors = [season.red, season.gold, season.green, season.blue];
@@ -44,6 +50,30 @@ const rows = Array.from({ length: loops }, (_, l) =>
 <!-- From desktop width the lights cross the bright photo; a soft shade under them keeps their glow. -->
 <div data-holiday aria-hidden="true" class="pointer-events-none absolute top-0 right-0 z-[1] hidden h-10 w-[44%] bg-gradient-to-b from-night/60 to-transparent lg:block"></div>
 <canvas data-holiday data-snow aria-hidden="true" class="pointer-events-none absolute inset-0 z-[1] size-full"></canvas>
+{/*
+  Snow and twinkling lights start by themselves and run on beside the copy, so a visitor must be
+  able to stop them (WCAG 2.2.2), not only through the system's reduced-motion setting, where they
+  already stand still and the button is not needed. It sits on the photo's top corner, under the
+  lights, clear of the copy and the tree. Its label says what pressing it does.
+*/}
+<button
+  type="button"
+  data-holiday
+  data-motion-toggle
+  data-pause={motion.pause}
+  data-play={motion.play}
+  aria-label={motion.pause}
+  title={motion.pause}
+  class="absolute top-12 right-3 z-[6] inline-flex size-11 items-center justify-center rounded-full border border-cream/30 bg-night/70 text-cream hover:bg-night motion-reduce:hidden lg:top-14 lg:right-4"
+>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="when-running">
+    <path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor" />
+  </svg>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="when-paused">
+    <path d="M5 3l8 5-8 5z" fill="currentColor" />
+  </svg>
+</button>
+<script is:inline set:html={keepPaused} />
 <!--
   The row is far wider than the window; strict containment keeps Chrome from counting that width
   when it prints, where it would otherwise shrink the whole page to fit.
@@ -82,9 +112,47 @@ const rows = Array.from({ length: loops }, (_, l) =>
 <script>
   // The snow loads only in season, so the rest of the year costs one small check.
   const canvas = document.querySelector<HTMLCanvasElement>('canvas[data-snow]');
-  if (canvas && document.documentElement.dataset.season === 'christmas') {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
+  const hero = canvas?.parentElement;
+  if (canvas && hero && toggle && document.documentElement.dataset.season === 'christmas') {
+    let refresh: (() => void) | undefined;
+    // The choice holds for the visit, so coming back to the home page doesn't restart the snow.
+    const key = 'season-motion-paused';
+    const setPaused = (paused: boolean) => {
+      hero.toggleAttribute('data-motion-paused', paused);
+      const label = (paused ? toggle.dataset.play : toggle.dataset.pause) ?? '';
+      toggle.setAttribute('aria-label', label);
+      toggle.title = label;
+      refresh?.();
+    };
+    const restore = () => {
+      try {
+        setPaused(sessionStorage.getItem(key) !== null);
+      } catch {
+        // Storage blocked: the snow starts, and the button still works for this page.
+      }
+    };
+    restore();
+    // Back can bring this page out of the browser's cache as it was left, before a pause made on another page.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) restore();
+    });
+    toggle.addEventListener('click', () => {
+      const paused = !hero.hasAttribute('data-motion-paused');
+      setPaused(paused);
+      try {
+        if (paused) sessionStorage.setItem(key, '1');
+        else sessionStorage.removeItem(key);
+      } catch {
+        // As above.
+      }
+    });
     // Snow is decoration: if its chunk fails to load, the page just stays without it.
-    import('../lib/snow').then(({ startSnow }) => startSnow(canvas)).catch(() => {});
+    import('../lib/snow')
+      .then(({ startSnow }) => {
+        refresh = startSnow(canvas);
+      })
+      .catch(() => {});
   }
 </script>
 
@@ -128,5 +196,16 @@ const rows = Array.from({ length: loops }, (_, l) =>
     .bulb {
       animation: none;
     }
+  }
+  /* Paused by the visitor: the bulbs hold their glow where they are. */
+  :global([data-motion-paused]) .bulb {
+    animation-play-state: paused;
+  }
+  .when-paused,
+  :global([data-motion-paused]) .when-running {
+    display: none;
+  }
+  :global([data-motion-paused]) .when-paused {
+    display: block;
   }
 </style>

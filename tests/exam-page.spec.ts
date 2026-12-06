@@ -7,6 +7,13 @@ test('the header booking button jumps to the exam page’s own booking panel', a
   await expect(page.getByRole('banner').getByRole('link', { name: 'Időpontfoglalás' })).toHaveAttribute('href', '#foglalas');
 });
 
+test('the steps rise and their gold line draws as the page scrolls', async ({ page }) => {
+  await page.goto(knee);
+  const animation = (selector: string) => page.locator(selector).first().evaluate((el) => `${getComputedStyle(el).animationName} on ${getComputedStyle(el).animationTimeline}`);
+  expect(await animation('.reveal')).toBe('reveal on view()');
+  expect(await animation('.draw-down')).toBe('draw-down on view()');
+});
+
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
