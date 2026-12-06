@@ -121,11 +121,18 @@ const rows = Array.from({ length: loops }, (_, l) =>
       toggle.title = label;
       refresh?.();
     };
-    try {
-      if (sessionStorage.getItem(key)) setPaused(true);
-    } catch {
-      // Storage blocked: the snow starts, and the button still works for this page.
-    }
+    const restore = () => {
+      try {
+        setPaused(sessionStorage.getItem(key) !== null);
+      } catch {
+        // Storage blocked: the snow starts, and the button still works for this page.
+      }
+    };
+    restore();
+    // Back can bring this page out of the browser's cache as it was left, before a pause made on another page.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) restore();
+    });
     toggle.addEventListener('click', () => {
       const paused = !hero.hasAttribute('data-motion-paused');
       setPaused(paused);
