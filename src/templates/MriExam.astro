@@ -3,13 +3,14 @@ import { getEntries, render, type CollectionEntry } from 'astro:content';
 import BookingBar from '../components/BookingBar.astro';
 import BookingPanel from '../components/BookingPanel.astro';
 import DepositNote from '../components/DepositNote.astro';
+import ExamFacts from '../components/ExamFacts.astro';
 import PageHero from '../components/PageHero.astro';
 import PriceLedger from '../components/PriceLedger.astro';
 import ServiceSteps from '../components/ServiceSteps.astro';
 import TopicList from '../components/TopicList.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import Base from '../layouts/Base.astro';
-import { decisionFacts, examPath, examsOf, resolveBookings, serviceIn } from '../lib/catalog';
+import { examPath, examsOf, resolveBookings, serviceIn } from '../lib/catalog';
 import { describe } from '../lib/describe';
 import { localeOf } from '../lib/locale';
 import { linker } from '../lib/translations';
@@ -39,9 +40,11 @@ const { Content } = await render(exam);
   <PageHero
     breadcrumbs={[{ label: t.diagnosticsCrumb, href: link('/diagnosztika') }, { label: service.data.name, href: service.data.path }, { label: exam.data.title }]}
     title={exam.data.title}
-    facts={decisionFacts(service, rows, locale)}
     image={{ src: service.data.image, alt: service.data.imageAlt }}
-  />
+    factBlock
+  >
+    <ExamFacts service={service} rows={rows} bookings={bookings} />
+  </PageHero>
 
   <div class="mx-auto grid max-w-6xl gap-14 px-4 pt-12 pb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-16 lg:pb-20">
     <aside class="order-3 lg:sticky lg:top-6 lg:order-none lg:col-start-2 lg:row-span-5 lg:row-start-1 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto">

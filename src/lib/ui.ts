@@ -14,6 +14,8 @@ const hu = {
   bookOnlineAt: (...names: string[]) => `Online foglalás, ${names.join(', ')}`,
   /** A call button's accessible name, starting with what it shows. */
   call: (phone: string, clinic: string) => `${phone}, ${clinic} hívása`,
+  /** A link down the page to a clinic's row in the booking panel; its accessible name starts with the clinic it shows. */
+  bookingRow: (clinic: string) => `${clinic}, foglalás és telefonszám`,
   directions: 'Útvonaltervezés a Google Térképen',
   breadcrumbs: 'Morzsamenü',
   search: {
@@ -163,6 +165,7 @@ const en: Ui = {
   bookOnline: 'Book online',
   bookOnlineAt: (...names) => `Book online, ${names.join(', ')}`,
   call: (phone, clinic) => `${phone}, call ${clinic}`,
+  bookingRow: (clinic) => `${clinic}, booking and phone number`,
   directions: 'Directions on Google Maps',
   breadcrumbs: 'Breadcrumbs',
   search: {

@@ -7,15 +7,20 @@ interface Props {
   bookings: { clinic: CollectionEntry<'clinics'>; system: string; url: string }[];
   /** Heading level for clinic names, to fit the surrounding outline. */
   level?: 'h3' | 'h4';
+  /**
+   * Give each clinic's row an id (foglalas-<clinic>), so a link can lead to that clinic's booking
+   * and number; the row it lands on is tinted. For the one list a page's booking panel holds.
+   */
+  anchors?: boolean;
 }
-const { bookings, level: Heading = 'h3' } = Astro.props;
+const { bookings, level: Heading = 'h3', anchors = false } = Astro.props;
 const t = uiFor(Astro.url);
 ---
 
 <ul class="divide-y divide-line">
   {
-    bookings.map(({ clinic: { data: clinic }, url }) => (
-      <li class="grid gap-3 px-5 py-4">
+    bookings.map(({ clinic: { id, data: clinic }, url }) => (
+      <li id={anchors ? `foglalas-${id}` : undefined} class="grid scroll-mt-4 gap-3 px-5 py-4 target:bg-cream">
         <div>
           <Heading class="font-bold">{clinic.name}</Heading>
           <p class="text-sm text-ink-muted">

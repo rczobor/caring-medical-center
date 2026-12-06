@@ -15,5 +15,5 @@ const systems = [...new Set(bookings.map((b) => b.system))];
     <h2 id="foglalas-cim" class="text-xl font-semibold">{t.book}</h2>
     <p class="mt-1 text-sm text-ink-muted">{t.bookingPanel.intro(bookings.length, systems)}</p>
   </div>
-  <BookingOptions bookings={bookings} />
+  <BookingOptions bookings={bookings} anchors />
 </section>
