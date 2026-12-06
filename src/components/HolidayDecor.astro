@@ -13,6 +13,9 @@ const { motion } = uiFor(Astro.url).home;
 // Sets the season on <html> by the date in Budapest; `?season=christmas|off` overrides it.
 const check = `if(!matchMedia('(forced-colors:active)').matches&&(${isChristmas})(new Date(),new URLSearchParams(location.search).get('season')))document.documentElement.dataset.season='christmas'`;
 
+// A pause saved earlier in the visit holds from the first paint, before the script at the bottom loads.
+const keepPaused = `try{if(sessionStorage.getItem('season-motion-paused')){const b=document.currentScript.previousElementSibling;b.parentElement.toggleAttribute('data-motion-paused',true);b.title=b.dataset.play;b.setAttribute('aria-label',b.dataset.play)}}catch{}`;
+
 // Red, gold, green and blue (shared with the tree), repeating along the string.
 const colors = [season.red, season.gold, season.green, season.blue];
 // Each loop is a quadratic curve from (-4, 1) through the control point (width / 2, 1 + pull)
@@ -70,6 +73,7 @@ const rows = Array.from({ length: loops }, (_, l) =>
     <path d="M5 3l8 5-8 5z" fill="currentColor" />
   </svg>
 </button>
+<script is:inline set:html={keepPaused} />
 <!--
   The row is far wider than the window; strict containment keeps Chrome from counting that width
   when it prints, where it would otherwise shrink the whole page to fit.
