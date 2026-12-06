@@ -38,6 +38,15 @@
     @apply bg-paper font-sans text-ink antialiased;
   }
   /*
+   * Running text doesn't end on a single word alone on its last line. The style
+   * longhand, not `text-wrap`: the shorthand would also undo a parent's nowrap.
+   */
+  p,
+  li,
+  dd {
+    text-wrap-style: pretty;
+  }
+  /*
    * Page and section headings in the display face on every page, as on home; Source Sans 3
    * stays for reading. Small headings (clinic and doctor names, card titles) stay in Source
    * Sans 3: Instrument Sans sets its word spaces tight, and bold names at 16 px run together.
@@ -120,6 +129,9 @@
   }
   .copy h3 {
     @apply mt-8 font-display text-xl leading-snug font-semibold tracking-[-0.01em] text-ink;
+  }
+  .copy :is(h2, h3) {
+    text-wrap-style: balance;
   }
   .copy ul {
     @apply list-disc space-y-1.5 pl-5 marker:text-gold-ink;
