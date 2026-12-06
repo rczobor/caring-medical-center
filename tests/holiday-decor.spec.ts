@@ -184,10 +184,16 @@ test('a visitor can stop the snow and lights, and the choice holds on the next p
   const states = () => page.locator('.hero :is(.bulb, .tree .ornament, .tree .star)').evaluateAll((els) => [...new Set(els.map((el) => getComputedStyle(el).animationPlayState))]);
   await page.goto('/?season=christmas');
   expect(await states()).toEqual(['running']);
+  const snow = () => page.locator('canvas[data-snow]').evaluate((el: HTMLCanvasElement) => el.toDataURL());
   await page.getByRole('button', { name: 'Hóesés megállítása' }).click();
   expect(await states()).toEqual(['paused']);
+  const still = await snow();
+  await page.waitForTimeout(300);
+  expect(await snow()).toBe(still);
   await page.goto('/en?season=christmas');
   expect(await states()).toEqual(['paused']);
   await page.getByRole('button', { name: 'Start the snow' }).click();
   expect(await states()).toEqual(['running']);
+  const falling = await snow();
+  await expect.poll(snow).not.toBe(falling);
 });
