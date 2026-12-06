@@ -31,6 +31,7 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
   {
     image && (
       <div class:list={['relative sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[44%]', short ? 'h-44' : 'h-52']}>
+        {/* The crop is the strip at its narrowest: a 320 px phone over the strip's 11rem or 13rem. */}
         <Photo
           src={image.src}
           alt={image.alt}
@@ -40,7 +41,6 @@ const heading = title.replace(/ ([-–]) /g, '\u00a0$1 ');
           fetchpriority="high"
           class:list={['size-full bg-night-raised object-cover', short ? 'object-[50%_20%] lg:object-[50%_35%]' : 'object-[50%_35%]']}
           style={photoTransition(image.src)}
-          {/* The strip at its narrowest: a 320 px phone over the strip's 11rem or 13rem. */}
           crop={{ below: 1024, aspect: short ? 320 / 176 : 320 / 208, position: short ? '50% 20%' : '50% 35%', sizes: '100vw' }}
         />
         <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[3px] bg-gold lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[3px]" />
