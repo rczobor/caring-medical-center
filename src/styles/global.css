@@ -283,17 +283,25 @@
  * without its range would run the reveal over the whole pass and keep steps faint far too long.
  */
 @supports (animation-timeline: view()) and (animation-range: entry) {
+  /*
+   * Longhands, not the animation shorthand: the CSS minifier folds a shorthand and
+   * animation-timeline into one `animation: … view()`, which Chrome rejects, so nothing ran.
+   */
   @media (prefers-reduced-motion: no-preference) {
     /* Content settles in as it scrolls into view; what is on screen at load is already in place. */
     .reveal {
-      animation: reveal linear both;
+      animation-name: reveal;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 0% entry 80%;
     }
     /* The gold line between two steps draws downward as the reader moves through them. */
     .draw-down {
       transform-origin: top;
-      animation: draw-down linear both;
+      animation-name: draw-down;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 30% cover 55%;
     }
