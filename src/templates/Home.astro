@@ -619,8 +619,11 @@ const pairTitle = 'font-display text-3xl font-semibold tracking-[-0.02em] text-b
     position: relative;
     z-index: 2;
   }
-  /* In the Christmas season, below desktop width, the snowbank needs room under the price figures. */
-  @media (max-width: 63.99rem) {
+  /*
+   * In the Christmas season, below desktop width, the snowbank needs room under the price figures.
+   * On screen only: printed, the hero keeps its plain height, so the page prints on as many sheets.
+   */
+  @media screen and (max-width: 63.99rem) {
     :global(:root[data-season='christmas']) .hero-copy {
       padding-bottom: 2.5rem;
     }
