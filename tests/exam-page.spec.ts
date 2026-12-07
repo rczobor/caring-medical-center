@@ -54,16 +54,23 @@ test('on narrow phones the clinics stay in one row of whole names, before the we
     }
     return seen;
   };
-  const webFonts = () => page.evaluate(async () => [...(await document.fonts.ready)].filter((f) => f.status === 'loaded').length);
+  // Astro's fallback faces ("… fallback: Arial") load the system's Arial, resized to Source Sans 3's
+  // metrics. They count as loaded faces, but they are the fallback, not web fonts.
+  const loadedFaces = (fallback: boolean) =>
+    page.evaluate(async (fallback) => [...(await document.fonts.ready)].filter((f) => f.status === 'loaded' && f.family.includes(' fallback: ') === fallback).length, fallback);
 
   await page.route(/\.woff2$/, (route) => route.abort());
   await page.goto(knee);
-  expect(await webFonts()).toBe(0);
+  expect(await loadedFaces(false)).toBe(0);
+  // Without Arial the browser falls back to an unadjusted system font, which this test can't hold to the web font's size.
+  const arial = await page.evaluate(() => new FontFace('Arial probe', 'local("Arial")').load().then(() => true, () => false));
+  test.skip(!arial, 'Needs Arial, which the size-matched fallback font is made from');
+  expect(await loadedFaces(true)).toBeGreaterThan(0);
   const fallback = await measure();
 
   await page.unroute(/\.woff2$/);
   await page.reload();
-  expect(await webFonts()).toBeGreaterThan(0);
+  expect(await loadedFaces(false)).toBeGreaterThan(0);
   const loaded = await measure();
 
   for (const seen of [...fallback, ...loaded]) expect(seen).toMatchObject({ rows: 1, widths: 1, cutOff: 0 });
