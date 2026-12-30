@@ -75,6 +75,8 @@ test('the mobile MR shortcut keeps search in reach and matches the exam title or
   }
   await search.fill('kontrasztos térd');
   await expect(page.locator('[data-price-section] li:visible')).toHaveCount(1);
+  await search.fill('térd natív és kontraszt');
+  await expect(page.locator('[data-price-section] li:visible')).toHaveText([/Térd natív és kontrasztos MR/]);
   await page.getByRole('link', { name: 'Összes árlista' }).click();
   await expect(page).toHaveURL('/arak');
 });

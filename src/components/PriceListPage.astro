@@ -131,7 +131,7 @@ const link = await linker(locale);
       const terms = fold(input.value).split(/[\s-]+/).filter(Boolean);
       // Combined exams also contain "without contrast" or "natív" in their names.
       const plainOnly = (terms.includes('without') && !terms.includes('with')) ||
-        (terms.includes('nativ') && !terms.includes('kontrasztos'));
+        (terms.includes('nativ') && !terms.some((term) => 'kontrasztos'.startsWith(term)));
       let shown = 0;
       for (const { row, text } of rows) {
         // "With contrast" must not return "without contrast" just because the prefix matches.
