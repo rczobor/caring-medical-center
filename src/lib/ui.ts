@@ -46,9 +46,10 @@ const hu = {
     ],
   },
   bookingPanel: {
+    partner: 'Partnerintézményünknél online vagy telefonon foglalhat időpontot.',
     // "a Medicall vagy a MyMedio oldalán": where online booking continues.
     intro: (clinics: number, systems: string[]) =>
-      `${clinics} rendelőnkben végezzük ezt a vizsgálatot. Foglaljon online vagy telefonon. Az online foglalás a ${systems.join(' vagy a ')} oldalán folytatódik.`,
+      `${clinics} rendelőnkben érhető el ez a szolgáltatás. Foglaljon online vagy telefonon. Az online foglalás a ${systems.join(' vagy a ')} oldalán folytatódik.`,
   },
   clinicPanel: { title: 'Foglalás és elérhetőség', metro: 'Metró:' },
   closingCta: { eyebrow: 'Várjuk hívását!', title: 'Foglaljon időpontot rendelőnkbe!' },
@@ -112,7 +113,7 @@ const hu = {
   },
   priceList: {
     pricesCrumb: 'Árak',
-    heroAlt: 'Radiográfus készíti elő a pácienst az MR-vizsgálatra',
+    all: 'Összes árlista',
     search: 'Vizsgálat keresése',
     searchPlaceholder: 'Például: térd, gerinc, kontrasztos',
     /** Set by the search script. */
@@ -135,7 +136,9 @@ const hu = {
   },
   contact: {
     crumb: 'Kapcsolat',
-    lead: 'Válassza ki a vizsgálatot, majd a rendelőt. Foglaljon online vagy telefonon.',
+    book: 'Foglalás', call: 'Telefon', directions: 'Útvonal', message: 'Üzenet',
+    specialists: 'Szakorvost keres?',
+    lead: 'Válassza ki a szolgáltatást, majd a rendelőt. Foglaljon online vagy telefonon.',
     what: 'Mit szeretne foglalni?',
     heroAlt: 'A Caring Medical Point folyosója az orvosi szobák ajtajaival',
     clinics: 'Rendelőink',
@@ -152,7 +155,7 @@ const hu = {
   },
   page: { pathway: 'Így segítünk', backToNews: 'Vissza a hírekhez', bookableHere: 'Itt foglalható:', fromPrices: 'Legalacsonyabb árak' },
   news: { eyebrow: 'Hírek', byYear: 'Hírek évenként', more: 'További hírek', heroAlt: 'A Caring Medical Budaörs világos váróterme' },
-  doctors: { others: 'További orvosaink' },
+  doctors: { others: 'További orvosaink', reception: 'Szakrendelések recepciója' },
 };
 
 type Ui = typeof hu;
@@ -196,8 +199,9 @@ const en: Ui = {
     ],
   },
   bookingPanel: {
+    partner: 'Book with our partner online or by phone.',
     intro: (clinics, systems) =>
-      `${clinics} of our clinics offer this exam. Book online or by phone. Online booking continues on the ${systems.join(' or ')} website.`,
+      `This service is available at ${clinics === 1 ? 'one clinic' : `${clinics} clinics`}. Book online or by phone. Online booking continues on the ${systems.join(' or ')} website.`,
   },
   clinicPanel: { title: 'Booking and contact', metro: 'Metro:' },
   closingCta: { eyebrow: 'We look forward to your call', title: 'Book an appointment at one of our clinics' },
@@ -258,7 +262,7 @@ const en: Ui = {
   },
   priceList: {
     pricesCrumb: 'Prices',
-    heroAlt: 'A radiographer prepares a patient for an MRI scan',
+    all: 'All price lists',
     search: 'Search for an exam',
     searchPlaceholder: 'For example: knee, spine, contrast',
     script: { results: ' results', result: ' result', none: 'No results. Try a shorter word, for example: knee.' },
@@ -277,7 +281,9 @@ const en: Ui = {
   },
   contact: {
     crumb: 'Contact',
-    lead: 'Choose the exam, then the clinic. Book online or by phone.',
+    book: 'Book', call: 'Call', directions: 'Directions', message: 'Message',
+    specialists: 'Looking for a specialist?',
+    lead: 'Choose a service, then a clinic. Book online or by phone.',
     what: 'What would you like to book?',
     heroAlt: 'The corridor at Caring Medical Point, lined with consulting-room doors',
     clinics: 'Our clinics',
@@ -294,7 +300,7 @@ const en: Ui = {
   },
   page: { pathway: 'How we can help', backToNews: 'Back to news', bookableHere: 'Book here:', fromPrices: 'Lowest prices' },
   news: { eyebrow: 'News', byYear: 'News by year', more: 'More news', heroAlt: 'The bright waiting room at Caring Medical Budaörs' },
-  doctors: { others: 'Our other doctors' },
+  doctors: { others: 'Our other doctors', reception: 'Specialist reception' },
 };
 
 export const ui: Record<Locale, Ui> = { hu, en };

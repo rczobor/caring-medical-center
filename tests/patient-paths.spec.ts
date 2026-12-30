@@ -44,7 +44,11 @@ test('the doctors directory lists every doctor, with online booking where they h
   await page.goto('/orvosaink');
   for (const { name, booking } of doctors) {
     await expect(page.getByRole('heading', { level: 3, name, exact: true }).first()).toBeVisible();
-    if (booking) await expect(page.getByRole('link', { name: `Online foglalás, ${name}` }).first()).toHaveAttribute('href', booking);
+    const rows = page.getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3, name, exact: true }) });
+    for (const row of await rows.all()) {
+      if (booking) await expect(row.getByRole('link', { name: `Online foglalás, ${name}` })).toHaveAttribute('href', booking);
+      else await expect(row.locator('a[href="tel:+3618009771"]')).toContainText('Szakrendelések recepciója');
+    }
   }
   // Each specialty heading leads to its page.
   await expect(page.getByRole('link', { name: 'Reumatológiai szakrendelés' })).toHaveAttribute('href', '/szakrendelesek/reumatologia');

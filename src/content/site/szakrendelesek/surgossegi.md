@@ -1,5 +1,9 @@
 ---
 title: Traumatológia/baleseti sebészet – Caring Medical Center
+partnerBooking:
+  name: Emineo Magánkórház
+  phone: '+3617733333'
+  url: https://medicall.cc/idopontfoglalas/emineo/doctors?specializationId=66183
 heading: Traumatológia/baleseti sebészet
 image: '@assets/site/XYyOFzKGedSWvsHZeMGLVkWQO4.jpg'
 imageAlt: sürgősségi ellátás
@@ -13,7 +17,7 @@ A Medical Point és partnerintézménye, az [Emineo Magánkórház](https://emin
 
 A hét minden napján, ünnepnapokon is reggel 8 és este 8 óra között elérhető ez a kombinált baleseti ügyeleti ellátás.
 
-## Baleseti sérülés esetén is fontos, hogy a pácienst először traumatológus szakorvos lássa, aki az MR vizsgálathoz a radiológusnak útmutatást tud adni, hogy milyen jellegű problémát keressen a vizsgálat során. Ezért kérjük, hogy baleset vagy sérülés esetén mindenképpen hívja a [06 1 773 3333](tel:+3617733333) telefonszámot vagy foglaljon online időpontot:
+## Baleseti sérülés esetén is fontos, hogy a pácienst először traumatológus szakorvos lássa, aki az MR vizsgálathoz a radiológusnak útmutatást tud adni, hogy milyen jellegű problémát keressen a vizsgálat során. Ezért kérjük, hogy baleset vagy sérülés esetén mindenképpen hívja a [06 1 773 3333](tel:+3617733333) telefonszámot vagy foglaljon [online időpontot](#foglalas).
 
 Amennyiben a sérülés jellege indokolja, a traumatológus szakorvos MR-vizsgálatra tesz javaslatot, melyet a páciens egy órán belül elvégeztethet nálunk. A vizsgálat kiértékelése sürgősséggel egy órán belül megtörténik, így a vizsgálatot kérő orvos és pácienseink a lehető legrövidebb időn belül kézhez kapják a diagnózist, és befejeződhet a sérülés szakszerű ellátása.
 
@@ -31,5 +35,3 @@ A mindennapokban is, de még inkább a baleseti ellátásban az IDŐ az egyik le
 ## További részletek itt:
 
 ![](@assets/site/JozrTkbvPnuM4721cH6HZrympuk.png)
-
-[Időpontfoglalás](https://medicall.cc/idopontfoglalas/emineo/doctors?specializationId=66183)

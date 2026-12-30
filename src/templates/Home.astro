@@ -102,18 +102,18 @@ const pairTitle = 'font-display text-3xl font-semibold tracking-[-0.02em] text-b
       <span aria-hidden="true" class="light absolute inset-x-0 bottom-0 h-[3px] bg-gold lg:inset-x-auto lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[3px]"></span>
       <HolidayTree />
     </div>
-    <div class="hero-copy mx-auto max-w-6xl px-4 pt-6 pb-6 sm:pt-8 lg:py-20">
+    <div class="hero-copy mx-auto max-w-6xl px-4 py-5 sm:pt-8 sm:pb-6 lg:py-20">
       <div class="lg:w-[52%] lg:pr-6">
-        <h1 id="fooldal-cim" data-snow-quiet class="font-display text-[clamp(2.25rem,6vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance">{home.heading}</h1>
-        <p data-snow-quiet class="mt-4 max-w-[30rem] text-lg text-mist sm:mt-5 sm:text-xl">{home.lead}</p>
-        <div data-snow-quiet class="mt-6 flex flex-wrap gap-3 sm:mt-7">
+        <h1 id="fooldal-cim" data-snow-quiet class="font-display text-[clamp(2rem,6vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-balance">{home.heading}</h1>
+        <p data-snow-quiet class="mt-3 max-w-[30rem] text-base text-mist sm:mt-5 sm:text-xl">{home.lead}</p>
+        <div data-snow-quiet class="mt-4 flex flex-wrap gap-3 sm:mt-7">
           <a href="#diagnosztika" class="inline-flex h-11 items-center rounded-full bg-gold px-6 font-bold text-ink hover:brightness-105">{t.home.exams}</a>
           <a href={link('/arak')} class="inline-flex h-11 items-center rounded-full border-[1.5px] border-cream/60 px-6 font-bold hover:border-cream">{t.home.prices}</a>
         </div>
         {/* In season, snowflakes settle on the .perch rule and fade behind data-snow-quiet copy (lib/snow.ts). */}
         {
           priceFacts.length > 0 && (
-            <dl data-snow-quiet class="perch mt-6 grid grid-cols-3 gap-x-4 border-t border-cream/15 pt-4 sm:mt-9 sm:pt-5">
+            <dl data-snow-quiet class="perch mt-4 grid grid-cols-3 gap-x-4 border-t border-cream/15 pt-3 sm:mt-9 sm:pt-5">
               {priceFacts.map(({ label, amount, page }) => (
                 <div class="link-card group relative grid content-start gap-1">
                   {/* Each figure opens its price list; the label's link covers the whole item. */}
@@ -144,9 +144,9 @@ const pairTitle = 'font-display text-3xl font-semibold tracking-[-0.02em] text-b
     <div class="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div class="lg:row-span-2">
         <h2 id="panaszok-cim" class={bandTitle}>{home.helpTitle}</h2>
-        <p class="mt-3 max-w-[26rem] text-ink-muted">{home.helpIntro}</p>
+        <p class="mt-3 hidden max-w-[26rem] text-ink-muted sm:block">{home.helpIntro}</p>
       </div>
-      <ul class="rows mt-5 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-8 lg:col-start-2 lg:row-start-1 lg:mt-0">
+      <ul class="rows mt-3 grid border-t-2 border-ink sm:mt-5 sm:grid-cols-2 sm:gap-x-8 lg:col-start-2 lg:row-start-1 lg:mt-0">
         {
           home.complaints.map(({ name, text, page }) => (
             <li class="link-card relative border-b border-line">

@@ -17,6 +17,8 @@
     - { service: rontgen, system: Medicall, url: 'https://medicall.cc/idopontfoglalas/medicalpoint/specializations?qualificationId=99134' }
     - { service: labor, system: WhiteLab, url: 'https://whitelab.hu/idopontfoglalas' }
     - { service: magnes, system: Medicall, url: 'https://medicall.cc/idopontfoglalas/medicalpoint/specializations?qualificationId=40290' }
+    - { service: ortopedia, system: Medicall, url: 'https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10012928' }
+    - { service: fitoterapia, system: Medicall, url: 'https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10053071' }
 
 - id: buda
   name: Caring Medical Buda

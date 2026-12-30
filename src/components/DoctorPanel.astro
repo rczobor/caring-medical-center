@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import DoctorAction from './DoctorAction.astro';
 import { Image } from 'astro:assets';
 import { localeOf, localize } from '../lib/locale';
 import { ui } from '../lib/ui';
@@ -9,7 +10,7 @@ interface Props {
   /** Under the doctors, e.g. that a partner provides the service. */
   note?: string | undefined;
   /**
-   * The doctors can be booked online here, so this is the page's booking panel
+   * The doctors can be contacted here, so this is the page's booking panel
    * (#foglalas): the header button and the phone booking bar lead to it.
    */
   booking?: boolean;
@@ -48,15 +49,7 @@ const t = ui[locale];
             )}
           </h3>
           <p class="text-sm leading-snug text-ink-muted">{data.role}</p>
-          {data.booking && (
-            <a
-              href={data.booking}
-              aria-label={t.bookOnlineAt(data.name)}
-              class="mt-3 inline-flex h-11 items-center justify-self-start rounded-full bg-gold px-5 text-sm font-bold text-ink hover:brightness-95"
-            >
-              {t.bookOnline}
-            </a>
-          )}
+          <DoctorAction name={data.name} booking={data.booking} />
         </li>
       ))
     }

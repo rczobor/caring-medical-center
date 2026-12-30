@@ -1,4 +1,5 @@
 ---
+import DoctorAction from '../components/DoctorAction.astro';
 import { Image } from 'astro:assets';
 import { getCollection, getEntries, getEntry } from 'astro:content';
 import ClosingCta from '../components/ClosingCta.astro';
@@ -33,7 +34,7 @@ if (others.length) groups.push({ id: 'tovabbi-orvosaink', page: '', heading: t.d
 ---
 
 <Base title={page.data.title} description={page.data.description}>
-  <PageHero eyebrow={t.doctorsTitle} title={page.data.heading}>
+  <PageHero title={page.data.heading}>
     {page.data.lead && <p class="mt-4 max-w-[40rem] text-lg text-mist">{page.data.lead}</p>}
   </PageHero>
 
@@ -76,15 +77,7 @@ if (others.length) groups.push({ id: 'tovabbi-orvosaink', page: '', heading: t.d
                   )}
                 </h3>
                 <p class="text-sm leading-snug text-ink-muted">{data.role}</p>
-                {data.booking && (
-                  <a
-                    href={data.booking}
-                    aria-label={t.bookOnlineAt(data.name)}
-                    class="mt-3 inline-flex h-11 items-center justify-self-start rounded-full bg-gold px-5 text-sm font-bold text-ink hover:brightness-95"
-                  >
-                    {t.bookOnline}
-                  </a>
-                )}
+                <DoctorAction name={data.name} booking={data.booking} />
               </li>
             ))}
           </ul>

@@ -11,13 +11,13 @@ Modern medical imaging techniques create images of the human body (or of certain
 
 - ![](@assets/site/CPckyDvgLW4RQtllS89J2GT6oQ.jpg)
   ## [MRI scans](/en/mri)
-  See which MRI scans we offer our patients!
+- ![](@assets/site/YVFWLhe3OBzI9bbXGfRA6DWrRLg.jpg)
+  ## [CT scans](/en/ct)
+- ![](@assets/site/e2ENTGbcwhKmdvwBJLtRzfEJmts.jpg)
+  ## [Mammography](/en/mammography)
 - ![](@assets/site/w0wZm4E1eqFXUT65pMK4pUgdnI.jpg)
   ## [X-ray exams](/en/x-ray)
-  See which X-ray exams we offer our patients!
 - ![](@assets/site/iRBHnXMZwIKusWutY20CBSCvg.jpg)
   ## [Laboratory tests](/en/laboratory-tests)
-  See which lab tests we offer our patients!
 - ![](@assets/site/jOMf4Ey99rCBCZahye0wT2FLmTs.jpg)
   ## [Ultrasound exams](https://www.madaraszultrahang.hu/)
-  See which ultrasound exams we offer our patients!

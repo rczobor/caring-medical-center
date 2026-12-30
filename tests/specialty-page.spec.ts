@@ -45,3 +45,42 @@ test.describe('on a phone', () => {
     await expect(page.locator('[data-booking-bar]')).toHaveAttribute('data-hidden');
   });
 });
+
+for (const [path, destination, phone] of [
+  ['/szakrendelesek/ortopedia-traumatologia-sportsebeszet', 'medicalpoint/doctors?specializationId=10012928', '+3618009771'],
+  ['/en/specialist-clinics/naturopathy-phytotherapy', 'medicalpoint/doctors?specializationId=10053071', '+3618009771'],
+  ['/szakrendelesek/surgossegi', 'emineo/doctors?specializationId=66183', '+3617733333'],
+  ['/ct-vizsgalatok', 'caring-medical-center/specializations?qualificationId=90036', '+36703431912'],
+  ['/en/ct-prices', 'caring-medical-center/specializations?qualificationId=90036', '+36703431912'],
+  ['/en/mammography', 'caring-medical-center/doctors?specializationId=97050,10102684', '+36703431912'],
+] as const) {
+  test(`${path} keeps booking and calling with the provider offering the service`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    await page.locator('[data-booking-bar] a').click();
+    const online = page.locator('#foglalas a[href^="https:"]');
+    await expect(online).toBeInViewport();
+    await expect(online).toHaveAttribute('href', `https://medicall.cc/idopontfoglalas/${destination}`);
+    await expect(page.locator('#foglalas a[href^="tel:"]')).toHaveAttribute('href', `tel:${phone}`);
+    await expect(page.locator('[aria-labelledby="zaro-foglalas"] a[href^="tel:"]')).toHaveAttribute('href', `tel:${phone}`);
+  });
+}
+
+test('specialties without a booking system lead to reception beside the doctor', async ({ page }) => {
+  await page.goto('/szakrendelesek/kardiologia');
+  await page.locator('header a[href="#foglalas"]').click();
+  await expect(page.locator('#foglalas a[href="tel:+3618009771"]')).toBeInViewport();
+});
+
+test('X-ray clinic shortcuts each open the corresponding provider and phone number', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [id, name] of [['point', 'Caring Medical Point'], ['buda', 'Caring Medical Buda']] as const) {
+    await page.goto('/rontgenvizsgalat');
+    const shortcut = page.getByRole('link', { name: `${name}, foglalás és telefonszám` });
+    await expect(shortcut).toBeInViewport();
+    await shortcut.click();
+    const row = page.locator(`#foglalas-${id}:target`);
+    await expect(row.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(row.locator('a[href^="tel:"]')).toBeInViewport();
+  }
+});

@@ -3,8 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 import { formatPhone } from '../lib/format';
 import { uiFor } from '../lib/ui';
 
+type Clinic = CollectionEntry<'clinics'>['data'];
 interface Props {
-  bookings: { clinic: CollectionEntry<'clinics'>; system: string; url: string }[];
+  bookings: {
+    clinic: { id: string; data: Pick<Clinic, 'name' | 'phone'> & Partial<Pick<Clinic, 'address'>> };
+    system: string;
+    url: string;
+  }[];
   /** Heading level for clinic names, to fit the surrounding outline. */
   level?: 'h3' | 'h4';
   /**
@@ -23,9 +28,11 @@ const t = uiFor(Astro.url);
       <li id={anchors ? `foglalas-${id}` : undefined} class="grid scroll-mt-4 gap-3 px-5 py-4 target:bg-cream">
         <div>
           <Heading class="font-bold">{clinic.name}</Heading>
-          <p class="text-sm text-ink-muted">
-            {clinic.address.postalCode} {clinic.address.city}, {clinic.address.street}
-          </p>
+          {clinic.address && (
+            <p class="text-sm text-ink-muted">
+              {clinic.address.postalCode} {clinic.address.city}, {clinic.address.street}
+            </p>
+          )}
         </div>
         <!-- Online booking and calling are equal choices: same size, 44 px targets, aligned across clinics. -->
         <div class="grid grid-cols-2 gap-2">

@@ -33,3 +33,13 @@
   page: /rehabilitacio/magnesterapia
   en:
     name: Magnetic therapy
+- id: ortopedia
+  name: Ortopédia, traumatológia és sportsebészet
+  page: /szakrendelesek/ortopedia-traumatologia-sportsebeszet
+  en:
+    name: Orthopedics, traumatology and sports surgery
+- id: fitoterapia
+  name: Természetgyógyászat és fitoterápia
+  page: /szakrendelesek/termeszetgyogyaszat-fitoterapia
+  en:
+    name: Naturopathy and phytotherapy

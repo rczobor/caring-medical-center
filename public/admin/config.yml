@@ -229,6 +229,15 @@ collections:
       - *image
       - *imageAlt
       - *bookingService
+      - name: partnerBooking
+        label: Időpontfoglalás partnerintézménynél
+        widget: object
+        required: false
+        i18n: duplicate
+        fields:
+          - { name: name, label: Intézmény neve }
+          - { name: phone, label: Telefonszám, pattern: ['^\+36[0-9]{8,9}$', 'Például +3618009771'] }
+          - { name: url, label: Online foglalás címe, pattern: ['^https://', 'Teljes cím, https://-sel'] }
       - &doctors
         name: doctors
         label: Orvosok

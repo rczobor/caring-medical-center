@@ -1,6 +1,10 @@
 ---
 title: Traumatology/trauma surgery – Caring Medical Center
 translationKey: surgossegi
+partnerBooking:
+  name: Emineo Magánkórház
+  phone: '+3617733333'
+  url: https://medicall.cc/idopontfoglalas/emineo/doctors?specializationId=66183
 heading: Traumatology/trauma surgery
 image: '@assets/site/XYyOFzKGedSWvsHZeMGLVkWQO4.jpg'
 imageAlt: urgent care
@@ -14,7 +18,7 @@ Medical Point and its partner institution, [Emineo Private Hospital](https://emi
 
 This combined injury care service is available every day of the week, including public holidays, from 08:00 to 20:00.
 
-## Even with an accident injury, it is important that you are first seen by a traumatology specialist, who can guide the radiologist on what kind of problem to look for during the MRI scan. So if you have an accident or injury, please be sure to call [06 1 773 3333](tel:+3617733333) or book an appointment online:
+## Even with an accident injury, it is important that you are first seen by a traumatology specialist, who can guide the radiologist on what kind of problem to look for during the MRI scan. So if you have an accident or injury, please be sure to call [06 1 773 3333](tel:+3617733333) or book [an appointment online](#foglalas).
 
 If the nature of the injury calls for it, the traumatology specialist will recommend an MRI scan, which you can have with us within one hour. The scan is evaluated urgently within one hour, so the doctor who requested it and you receive the diagnosis in the shortest possible time, and the treatment of your injury can be completed.
 
@@ -32,5 +36,3 @@ In everyday life, and even more so in injury care, TIME is one of the most impor
 ## More details here:
 
 ![](@assets/site/JozrTkbvPnuM4721cH6HZrympuk.png)
-
-[Book an appointment](https://medicall.cc/idopontfoglalas/emineo/doctors?specializationId=66183)
