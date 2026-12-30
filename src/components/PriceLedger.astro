@@ -7,8 +7,9 @@ interface Props {
   rows: CollectionEntry<'prices'>[];
   /** Exam page per price row id, to link a row's name. */
   links?: Record<string, string>;
+  examNames?: Record<string, string>;
 }
-const { rows, links = {} } = Astro.props;
+const { rows, links = {}, examNames = {} } = Astro.props;
 const locale = localeOf(Astro.url);
 ---
 
@@ -21,7 +22,7 @@ const locale = localeOf(Astro.url);
 <ul class="border-t border-ink">
   {
     rows.map((row) => localize(row, locale)).map(({ id, data }) => (
-      <li class="flex flex-wrap items-baseline gap-x-3 border-b border-line py-3 sm:flex-nowrap">
+      <li data-exam-name={examNames[id]} class="flex flex-wrap items-baseline gap-x-3 border-b border-line py-3 sm:flex-nowrap">
         <span class="basis-full pb-1 sm:basis-auto sm:pb-0">
           {links[id] ? (
             <a href={links[id]} class="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">

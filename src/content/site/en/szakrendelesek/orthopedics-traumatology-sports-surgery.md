@@ -1,6 +1,7 @@
 ---
 title: Orthopedics, traumatology and sports surgery – Caring Medical Center
 translationKey: ortopedia-traumatologia-sportsebeszet
+bookingService: ortopedia
 heading: Orthopedics, traumatology and sports surgery
 image: '@assets/site/BVt7Z5BXJ1SJCzU7KMvIL0v4Bo.jpg'
 imageAlt: orthopedics, traumatology
@@ -35,8 +36,6 @@ Orthopedics is the specialty that deals with acquired and congenital disorders o
 - [Ultrasound scan](http://medicalpoint.hu/service/ultrahang-vizsgalat/)
 - [X-ray](http://medicalpoint.hu/service/rontgen-vizsgalat/)
 - [MRI scan](http://medicalpoint.hu/service/mri-vizsgalat/)
-
-[Book an appointment](https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10012928)
 
 ## Sports surgery (sports traumatology)
 

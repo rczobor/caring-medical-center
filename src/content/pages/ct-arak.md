@@ -1,7 +1,7 @@
 ---
-title: CT és Röntgenvizsgálat Árak – Caring Medical Center
+title: CT-vizsgálatok árai – Caring Medical Center
 description: Tekintse meg a CT vizsgálatok árait – átlátható díjak, rejtett költségek nélkül. Megbízható diagnosztika, korrekt árképzés.
-heading: CT és Röntgenvizsgálat Árak
+heading: CT-vizsgálatok árai
 lead: Áraink tájékoztató jellegűek. Kérjük, a konkrét árakról minden esetben tájékozódjon kollégáinknál.
 ---
 
@@ -11,4 +11,4 @@ Radiológiai vizsgálataink leletezését minden esetben szakorvosaink végzik t
 
 **Intézményünkben a standard leletkiadási idő: 4 munkanap**
 
-Leletezés során kiemelt figyelmet fordítunk a részletes szakmai értékelésre és a megfelelő minőségbiztosításra, ezért a vizsgálatok feldolgozása strukturált prioritási rendszer alapján történik. Bizonyos klinikai helyzetekben – például sürgős műtéti, onkológiai vagy akut mozgásszervi esetekben – lehetőség van prioritási leletezés igénylésére, korlátozott kapacitás mellett. Kérdés esetén kollégáink készséggel nyújtanak tájékoztatást [**telefonon**](/kapcsolat) vagy személyesen az elérhető lehetőségekről.
+Leletezés során kiemelt figyelmet fordítunk a részletes szakmai értékelésre és a megfelelő minőségbiztosításra, ezért a vizsgálatok feldolgozása strukturált prioritási rendszer alapján történik. Bizonyos klinikai helyzetekben – például sürgős műtéti, onkológiai vagy akut mozgásszervi esetekben – lehetőség van prioritási leletezés igénylésére, korlátozott kapacitás mellett. Kérdés esetén kollégáink készséggel nyújtanak tájékoztatást [**telefonon**](#foglalas) vagy személyesen az elérhető lehetőségekről.

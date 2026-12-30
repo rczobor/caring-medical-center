@@ -1,5 +1,6 @@
 ---
 title: Ortopédia, Traumatológia és Sportsebészet – Caring Medical Center
+bookingService: ortopedia
 heading: Ortopédia, Traumatológia és Sportsebészet
 image: '@assets/site/BVt7Z5BXJ1SJCzU7KMvIL0v4Bo.jpg'
 imageAlt: ortopédia,traumatológia
@@ -34,8 +35,6 @@ Az ortopédia a tartó (csont) – és a mozgató (izom) szervrendszer szerzett 
 - [Ultrahang vizsgálat](http://medicalpoint.hu/service/ultrahang-vizsgalat/)
 - [Röntgen vizsgálat](http://medicalpoint.hu/service/rontgen-vizsgalat/)
 - [MRI vizsgálat](http://medicalpoint.hu/service/mri-vizsgalat/)
-
-[Időpontfoglalás](https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10012928)
 
 ## Sportsebészet (sporttraumatológia)
 

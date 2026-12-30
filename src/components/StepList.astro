@@ -29,9 +29,9 @@ const { steps } = Astro.props;
             <ul class="mt-3 max-w-[36rem] border-t border-line">
               {links.map(({ name, page, price }) => (
                 <li class="border-b border-line">
-                  <a href={page} class="group flex min-h-12 items-center justify-between gap-4 py-2.5 font-medium">
+                  <a href={page} class="group flex min-h-12 items-center justify-between gap-2 py-2.5 font-medium min-[22rem]:gap-4">
                     <span class="link-bar">{name}</span>
-                    <span class="flex shrink-0 items-center gap-3">
+                    <span class="flex shrink-0 items-center gap-2 min-[22rem]:gap-3">
                       {price && <span class="text-sm font-bold whitespace-nowrap tabular-nums">{price}</span>}
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="shrink-0 text-gold-ink transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
                         <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />

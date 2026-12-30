@@ -1,6 +1,7 @@
 ---
 title: Balance, naturally – Caring Medical Center
 translationKey: termeszetgyogyaszat-fitoterapia
+bookingService: fitoterapia
 heading: Balance, naturally
 image: '@assets/site/R7rrgKLMridD1JyeVxkTERL4Vs.jpg'
 imageAlt: naturopathy
@@ -23,8 +24,6 @@ At the heart of the consultation is phytotherapy: the targeted, personalized use
 I don't think in calories or lists of forbidden foods. I think about understanding what your body needs, and how nutrition can also become a source of support on the path to physical and emotional regeneration.
 
 The counseling does not replace medical treatment. It plays a complementary, harmonizing role, taking into account your existing diagnoses, treatments and individual health background.
-
-[Book an appointment](https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10053071)
 
 ![Bell Barbara](@assets/site/Xx8aG54MuZvgT1hsED1EM9FyL8w.jpg)
 

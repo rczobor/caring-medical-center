@@ -6,12 +6,16 @@ imageAlt: ''
 bookingService: emlo
 ---
 
-Miért fontos a szűrés?
+A mammográfia kis sugárdózisú röntgenvizsgálat, amely segíthet az emlőrák korai felismerésében, még a tünetek megjelenése előtt. A szűrés időzítéséről kérje kezelőorvosa tanácsát.
 
-Mikor van rá szükség?
+## Mit tartalmaz a komplex emlőszűrés?
 
-Mennyi ideig tart?
+A [Caring Medical Buda](/caringmedical-buda-bemutato) rendelőben a komplex emlőszűrés három részből áll.
 
-Hol érhető el a vizsgálat?
+- 3D mammográfia
+- Emlőultrahang
+- Szakorvosi fizikális vizsgálat
 
-[Időpontfoglalás](/kapcsolat#buda)
+## Hol és hogyan foglalhat időpontot?
+
+A rendelő a II. kerületben, a Zsigmond tér 10. alatt található. Az online foglalásnál válassza a **Komplex emlőszűrés** szolgáltatást. Az aktuális díjról és a vizsgálat időtartamáról [telefonon érdeklődhet](#foglalas).

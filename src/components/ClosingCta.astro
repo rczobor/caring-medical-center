@@ -15,20 +15,25 @@ import { ui } from '../lib/ui';
 // steps aside while this band is on screen ([data-booking-cta]).
 interface Props {
   href?: string;
+  title?: string | undefined;
   /** On a clinic's own page its row comes first, so a patient there calls that clinic, not the first listed. */
   first?: string | undefined;
+  /** When the service is only offered at some locations, show just those numbers. */
+  contacts?: { name: string; phone: string }[] | undefined;
 }
 const locale = localeOf(Astro.url);
 const t = ui[locale];
 const { href = (await linker(locale))('/kapcsolat'), first } = Astro.props;
-const clinics = (await getCollection('clinics')).sort((a, b) => Number(b.id === first) - Number(a.id === first) || a.data.position - b.data.position);
+const contacts = Astro.props.contacts ?? (await getCollection('clinics'))
+  .sort((a, b) => Number(b.id === first) - Number(a.id === first) || a.data.position - b.data.position)
+  .map((clinic) => clinic.data);
 ---
 
 <section aria-labelledby="zaro-foglalas" data-pagefind-ignore class="bg-night text-cream">
   <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16 lg:py-20">
     <div>
       <p class="font-display font-semibold text-gold">{t.closingCta.eyebrow}</p>
-      <h2 id="zaro-foglalas" class="mt-2 text-3xl leading-tight font-semibold text-balance sm:text-4xl">{t.closingCta.title}</h2>
+      <h2 id="zaro-foglalas" class="mt-2 text-3xl leading-tight font-semibold text-balance sm:text-4xl">{Astro.props.title ?? t.closingCta.title}</h2>
       <a
         href={href}
         data-booking-cta
@@ -38,7 +43,7 @@ const clinics = (await getCollection('clinics')).sort((a, b) => Number(b.id === 
       </a>
       <ul class="mt-6 grid max-w-sm divide-y divide-cream/15 border-y border-cream/15">
         {
-          clinics.map(({ data }) => (
+          contacts.map((data) => (
             <li class="flex items-center justify-between gap-4 py-2.5">
               <span class="text-sm font-bold">{data.name}</span>
               <a

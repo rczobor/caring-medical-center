@@ -299,6 +299,8 @@ const site = defineCollection({
       date: z.coerce.date().optional(),
       /** Adds the booking panel for this service. */
       bookingService: reference('bookingServices').optional(),
+      /** A partner handles booking at its own number, outside the clinic network. */
+      partnerBooking: z.strictObject({ name: z.string(), phone, url: z.url({ protocol: /^https$/ }) }).optional(),
       /** The doctors to show, in order, in a panel beside the copy. */
       doctors: z.array(reference('doctors')).optional(),
       /** A note under the doctors, such as who provides the service. */
@@ -320,6 +322,9 @@ const site = defineCollection({
        * shown as numbered steps after the copy. A link to a priced page shows its "from" price.
        */
       pathway: z.array(z.strictObject({ title: z.string(), text: z.string(), links: z.array(link).min(1) })).min(1).optional(),
+    }).refine((page) => !(page.bookingService && page.partnerBooking), {
+      message: 'Choose either bookingService or partnerBooking, not both.',
+      path: ['partnerBooking'],
     }),
 });
 

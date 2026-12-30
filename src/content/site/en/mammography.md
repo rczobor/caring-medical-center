@@ -7,12 +7,16 @@ imageAlt: ''
 bookingService: emlo
 ---
 
-Why is screening important?
+Mammography uses low-dose X-rays to help detect breast cancer early, before symptoms appear. Ask your doctor when screening is appropriate for you.
 
-When is it needed?
+## What does comprehensive breast screening include?
 
-How long does it take?
+At [Caring Medical Buda](/en/caring-medical-buda), the screening includes three examinations.
 
-Where is the exam available?
+- 3D mammography
+- Breast ultrasound
+- A physical examination by a specialist
 
-[Book an appointment](/en/contact#buda)
+## Where can I book?
+
+The clinic is at Zsigmond tér 10 in Budapest’s second district. Choose **Komplex emlőszűrés** (comprehensive breast screening) when booking online. [Call the clinic](#foglalas) for the current fee and the length of the appointment.

@@ -87,3 +87,24 @@ for (const width of [390, 1280]) {
     expect(round).toEqual([]);
   });
 }
+
+test('the first complaint fits on a phone’s first screen with and without decorations', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const season of ['christmas', 'off']) {
+    await page.goto(`/?season=${season}`);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page.locator('#panaszok li').first()).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('the menu and booking button fit at the narrowest phone and desktop widths', async ({ page }) => {
+  for (const route of ['/', '/en']) {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(page.locator('header').getByRole('link', { name: /^(Időpontfoglalás|Book an appointment)$/ })).toBeInViewport({ ratio: 1 });
+      if (width === 320) await expect(page.locator('header summary')).toBeInViewport({ ratio: 1 });
+    }
+  }
+});

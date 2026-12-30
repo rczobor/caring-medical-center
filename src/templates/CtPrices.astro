@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import photo from '../assets/photos/buda-atrium.jpg';
 import PriceListPage from '../components/PriceListPage.astro';
 import { localeOf, localId } from '../lib/locale';
 import { ui } from '../lib/ui';
@@ -11,4 +12,4 @@ if (!page) throw new Error(`Missing src/content/pages/${localId('ct-arak', local
 const rows = (await getCollection('prices', (p) => p.data.category === 'ct')).sort((a, b) => a.data.position - b.data.position);
 ---
 
-<PriceListPage page={page} breadcrumb={t.crumb} searchable sections={[{ id: 'ct', title: t.ct, rows }]} />
+<PriceListPage bookingService="ct" photo={photo} page={page} breadcrumb={t.crumb} searchable sections={[{ id: 'ct', title: t.ct, rows }]} />

@@ -1,5 +1,6 @@
 ---
 title: Egyensúly természetesen – Caring Medical Center
+bookingService: fitoterapia
 heading: Egyensúly természetesen
 image: '@assets/site/R7rrgKLMridD1JyeVxkTERL4Vs.jpg'
 imageAlt: természetgyógyászat
@@ -22,8 +23,6 @@ A rendelés középpontjában a fitoterápia áll: a növényi hatóanyagok cél
 Nem kalóriákban vagy tiltólistákban gondolkodom, hanem a szervezet igényeinek megértésében, és abban, hogyan válhat a táplálkozás is támogató tényezővé a testi-lelki regeneráció útján.
 
 A tanácsadás nem helyettesíti az orvosi kezelést, hanem kiegészítő, harmonizáló szerepet tölt be – figyelembe véve a meglévő diagnózisokat, kezeléseket és az egyéni egészségügyi hátteret.
-
-[Időpontfoglalás](https://medicall.cc/idopontfoglalas/medicalpoint/doctors?specializationId=10053071)
 
 ![Bell Barbara](@assets/site/Xx8aG54MuZvgT1hsED1EM9FyL8w.jpg)
 

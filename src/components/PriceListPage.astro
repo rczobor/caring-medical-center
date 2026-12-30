@@ -1,12 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
+import BookingBar from './BookingBar.astro';
+import BookingPanel from './BookingPanel.astro';
 import DepositNote from './DepositNote.astro';
 import PageHero from './PageHero.astro';
 import PriceLedger from './PriceLedger.astro';
 import ClosingCta from './ClosingCta.astro';
 import Base from '../layouts/Base.astro';
-import mrPhoto from '../assets/photos/mr-signa-elokeszites.jpg';
+import mrPhoto from '../assets/photos/mr-signa-beszelgetes.jpg';
+import { bookingsFor } from '../lib/catalog';
 import { localeOf } from '../lib/locale';
 import { linker } from '../lib/translations';
 import { ui } from '../lib/ui';
@@ -18,43 +21,51 @@ interface Props {
   sections: { id: string; title: string; rows: CollectionEntry<'prices'>[]; notes?: (string | undefined)[] }[];
   /** Exam page per price row id. */
   links?: Record<string, string>;
+  examNames?: Record<string, string>;
+  photo?: ImageMetadata;
+  /** A list covering just one bookable service, such as CT. */
+  bookingService?: string;
   /** Offer a search box; worth it for long lists. */
   searchable?: boolean;
   deposit?: boolean;
 }
-const { page, breadcrumb, sections, links = {}, searchable = false, deposit = false } = Astro.props;
+const { page, breadcrumb, sections, links = {}, examNames = {}, photo = mrPhoto, searchable = false, deposit = false } = Astro.props;
 const { Content } = await render(page);
+const bookings = Astro.props.bookingService ? await bookingsFor(Astro.props.bookingService) : [];
 const locale = localeOf(Astro.url);
 const t = ui[locale].priceList;
 const link = await linker(locale);
 ---
 
-<Base title={page.data.title} description={page.data.description}>
+<Base title={page.data.title} description={page.data.description} bookingPanel={bookings.length > 0}>
   <PageHero
     short
     breadcrumbs={[{ label: t.pricesCrumb, href: link('/arak') }, { label: breadcrumb }]}
     title={page.data.heading}
-    image={{ src: mrPhoto, alt: t.heroAlt }}
+    image={{ src: photo, alt: '' }}
   >
     {page.data.lead && <p class="mt-4 max-w-[36rem] text-lg text-mist">{page.data.lead}</p>}
   </PageHero>
 
   <div class="mx-auto grid max-w-6xl gap-12 px-4 pt-10 pb-16 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-16 lg:pb-20">
-    <div class="grid min-w-0 content-start gap-12">
+    <div class="grid min-w-0 content-start gap-8 self-start">
       {
         searchable && (
-          <div data-price-filter data-ui={JSON.stringify(t.script)} hidden class="grid gap-2">
-            <label for="arlista-kereses" class="font-bold">
-              {t.search}
-            </label>
+          <div data-price-filter data-ui={JSON.stringify(t.script)} hidden class="sticky top-0 z-10 grid gap-1 border-b border-line bg-paper py-2 print:hidden">
+            <div class="flex items-center justify-between gap-2">
+              <label for="arlista-kereses" class="font-bold">{t.search}</label>
+              <a href={link('/arak')} class="inline-flex min-h-11 items-center text-sm font-semibold text-gold-ink underline underline-offset-4">
+                {t.all}
+              </a>
+            </div>
             <input
               id="arlista-kereses"
               type="search"
               autocomplete="off"
               placeholder={t.searchPlaceholder}
-              class="h-12 w-full max-w-md rounded-md border border-ink/30 bg-paper px-4 text-lg placeholder:text-ink-muted"
+              class="h-12 w-full rounded-md border border-ink/30 bg-paper px-4 text-lg placeholder:text-ink-muted"
             />
-            <p data-count aria-live="polite" class="min-h-6 text-sm text-ink-muted" />
+            <p data-count aria-live="polite" class="text-sm text-ink-muted empty:hidden" />
           </div>
         )
       }
@@ -62,7 +73,7 @@ const link = await linker(locale);
       {
         sections.map(({ id, title, rows, notes = [] }) => (
           <section aria-labelledby={id} data-price-section>
-            <h2 id={id} class="text-2xl font-semibold">
+            <h2 id={id} class="scroll-mt-32 text-2xl font-semibold">
               {title}
             </h2>
             {notes.some(Boolean) && (
@@ -73,7 +84,7 @@ const link = await linker(locale);
               </div>
             )}
             <div class="mt-5">
-              <PriceLedger rows={rows} links={links} />
+              <PriceLedger rows={rows} links={links} examNames={examNames} />
             </div>
           </section>
         ))
@@ -81,38 +92,70 @@ const link = await linker(locale);
     </div>
 
     <aside class="grid content-start gap-8">
+      {bookings.length > 0 && <BookingPanel bookings={bookings} />}
       <div class="copy text-[0.95rem]"><Content /></div>
       {deposit && <DepositNote level="h2" />}
     </aside>
   </div>
-  <ClosingCta />
+  {bookings.length ? (
+    <>
+      <BookingBar />
+      <ClosingCta href="#foglalas" contacts={bookings.map(({ clinic }) => clinic.data)} />
+    </>
+  ) : <ClosingCta />}
 </Base>
 
 <script>
-  // Find an exam in a long list: matches ignore case and accents ("terd" finds "Térd").
+  // Search both the catalogue wording and linked exam titles, in any word order.
   // The search box stays hidden without JavaScript, and the full list stays readable.
   const filter = document.querySelector<HTMLElement>('[data-price-filter]');
   const input = filter?.querySelector('input');
   const count = filter?.querySelector('[data-count]');
   const sections = [...document.querySelectorAll<HTMLElement>('[data-price-section]')];
-  const rows = sections.flatMap((s) => [...s.querySelectorAll('li')]);
-  const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const texts = rows.map((r) => fold(r.textContent ?? ''));
+  const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\bmri\b/g, 'mr');
+  const rows = sections.flatMap((section) => {
+    // Include the heading so "röntgen" finds the rows labelled "RTG".
+    const category = section.querySelector('h2')!.textContent;
+    return [...section.querySelectorAll('li')].map((row) => ({
+      row,
+      text: fold(`${category} ${row.textContent} ${row.dataset.examName ?? ''}`),
+    }));
+  });
   // The page's language: the words are set on the element by the template.
   const words: { results: string; result: string; none: string } = JSON.parse(filter?.dataset.ui ?? '{}');
 
   if (filter && input && count) {
     filter.hidden = false;
-    input.addEventListener('input', () => {
-      const query = fold(input.value.trim());
+    const list = filter.parentElement!;
+    const update = () => {
+      const terms = fold(input.value).split(/[\s-]+/).filter(Boolean);
+      // Combined exams also contain "without contrast" or "natív" in their names.
+      const plainOnly = (terms.includes('without') && !terms.includes('with')) ||
+        (terms.includes('nativ') && !terms.some((term) => 'kontrasztos'.startsWith(term)));
       let shown = 0;
-      rows.forEach((row, i) => {
-        const hit = !query || texts[i]!.includes(query);
+      for (const { row, text } of rows) {
+        // "With contrast" must not return "without contrast" just because the prefix matches.
+        const hit = !(plainOnly && /\b(with|kontrasztos)\b/.test(text)) &&
+          terms.every((term) => term === 'with' ? /\bwith\b/.test(text) : text.includes(term));
         row.hidden = !hit;
         if (hit) shown++;
-      });
-      for (const section of sections) section.hidden = Boolean(query) && !section.querySelector('li:not([hidden])');
-      count.textContent = !query ? '' : shown ? `${shown}${shown === 1 ? words.result : words.results}` : words.none;
+      }
+      for (const section of sections) section.hidden = terms.length > 0 && !section.querySelector('li:not([hidden])');
+      count.textContent = !terms.length ? '' : shown ? `${shown}${shown === 1 ? words.result : words.results}` : words.none;
+    };
+    input.addEventListener('input', () => {
+      update();
+      // Bring the first match into reach even when starting deep in the list.
+      list.scrollIntoView({ block: 'start' });
     });
+    // Browsers can restore the search field when returning from an exam.
+    window.addEventListener('pageshow', update);
   }
 </script>
+
+<style>
+  /* Leave room for the sticky field when tabbing through prices. */
+  [data-price-section] :global(a) {
+    scroll-margin-top: 10rem;
+  }
+</style>

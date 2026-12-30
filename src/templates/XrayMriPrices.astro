@@ -16,9 +16,16 @@ const prices = (await getCollection('prices')).sort((a, b) => a.data.position - 
 
 // Link each price row to the exam page that lists it; the first exam wins where rows are shared.
 const links: Record<string, string> = {};
+const examNames: Record<string, string> = {};
 for (const exam of (await getCollection('exams', inLocale(locale))).sort((a, b) => a.id.localeCompare(b.id))) {
   const service = await serviceIn(exam.data.service.id, locale);
-  for (const ref of exam.data.prices) links[ref.id] ??= examPath(service, exam);
+  // Multi-region pages also list individual scans. Their price rows name the
+  // regions included, so don't add the whole page title to every row.
+  const multiRegion = /-| (?:és|and) /i.test(exam.data.title);
+  for (const ref of exam.data.prices) {
+    links[ref.id] ??= examPath(service, exam);
+    if (!multiRegion) examNames[ref.id] = [examNames[ref.id], exam.data.title].filter(Boolean).join(' ');
+  }
 }
 ---
 
@@ -28,6 +35,7 @@ for (const exam of (await getCollection('exams', inLocale(locale))).sort((a, b) 
   searchable
   deposit={mrService.data.deposit}
   links={links}
+  examNames={examNames}
   sections={[
     // X-ray add-ons stay with the X-ray rows, as on the clinic's own price list.
     { id: 'rontgen', title: t.xray, rows: prices.filter((p) => p.data.category === 'rtg') },

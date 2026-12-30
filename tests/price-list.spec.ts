@@ -56,3 +56,73 @@ test('price rows keep the order of the clinic’s price file, not alphabetical o
   await expect(xray.first()).toContainText('RTG vizsgálat 1 irányú');
   await expect(xray.last()).toContainText('RTG további felvétel');
 });
+
+test('the mobile MR shortcut keeps search in reach and matches the exam title or words in either order', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('.hero a[href$="#mr"]').click();
+  const search = page.getByLabel('Vizsgálat keresése');
+  await expect(search).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#mr')).toBeInViewport({ ratio: 1 });
+  expect((await search.boundingBox())!.y + (await search.boundingBox())!.height).toBeLessThan((await page.locator('#mr').boundingBox())!.y);
+
+  await page.locator('#kiegeszito').evaluate((el) => el.scrollIntoView());
+  await expect(search).toBeInViewport({ ratio: 1 });
+  for (const query of ['térd MR', 'MR terd', 'Térdizületi MR', 'térdízületi MR']) {
+    await search.fill(query);
+    await expect(page.locator('[data-price-section] li:visible')).toHaveCount(4);
+    await expect(page.getByRole('link', { name: 'Térd natív MR vizsgálata', exact: true })).toBeInViewport();
+  }
+  await search.fill('kontrasztos térd');
+  await expect(page.locator('[data-price-section] li:visible')).toHaveCount(1);
+  await search.fill('térd natív és kontraszt');
+  await expect(page.locator('[data-price-section] li:visible')).toHaveText([/Térd natív és kontrasztos MR/]);
+  await page.getByRole('link', { name: 'Összes árlista' }).click();
+  await expect(page).toHaveURL('/arak');
+});
+
+test('English price search matches the English exam and preserves the language on return', async ({ page }) => {
+  await page.goto('/en/x-ray-and-mri-prices#mr');
+  await page.getByLabel('Search for an exam').fill('MRI knee');
+  await expect(page.locator('[data-price-section] li:visible')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: 'All price lists' })).toHaveAttribute('href', '/en/prices');
+});
+
+test('patients can look up X-rays by name and distinguish prices with and without contrast', async ({ page }) => {
+  await page.goto('/rontgen-es-mr-arak');
+  const search = page.locator('[data-price-filter] input');
+  const visible = page.locator('[data-price-section] li:visible');
+  await search.fill('rontgen');
+  await expect(visible).toHaveCount(await page.locator('section:has(#rontgen) li').count());
+  await expect(visible.first()).toContainText('RTG');
+
+  await page.goto('/en/x-ray-and-mri-prices');
+  await search.fill('knee MRI with contrast');
+  await expect(visible).toHaveCount(1);
+  await expect(visible).toContainText('with and without contrast');
+});
+
+for (const [path, plain, combined, regions, regionName] of [
+  ['/rontgen-es-mr-arak', 'térd natív MR', 'térd natív és kontrasztos MR', 'has-kismedence MR', 'Has és kismedence'],
+  ['/en/x-ray-and-mri-prices', 'knee MRI without contrast', 'knee MRI with and without contrast', 'abdomen and pelvis MRI', 'Abdomen and pelvis'],
+] as const) {
+  test(`${plain} excludes the combined contrast exam`, async ({ page }) => {
+    await page.goto(path);
+    const search = page.locator('[data-price-filter] input');
+    const visible = page.locator('[data-price-section] li:visible');
+    await search.fill(plain);
+    await expect(visible).toHaveCount(2);
+    await expect(visible.first()).toContainText(plain, { ignoreCase: true });
+    await search.fill(combined);
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toContainText(combined, { ignoreCase: true });
+  });
+
+  test(`${regions} excludes single-region prices on the same exam page`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('[data-price-filter] input').fill(regions);
+    const visible = page.locator('[data-price-section] li:visible');
+    await expect(visible).toHaveCount(2);
+    await expect(visible).toContainText([regionName, regionName]);
+  });
+}

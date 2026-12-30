@@ -1,23 +1,21 @@
 ---
 title: CT Vizsgálatok – Caring Medical Center
-heading: CT Vizsgálatok
+heading: CT-vizsgálatok
 image: '@assets/site/YVFWLhe3OBzI9bbXGfRA6DWrRLg.jpg'
 imageAlt: ''
 bookingService: ct
+fromPrices:
+  - category: ct
+    label: CT-vizsgálatok árai
+    page: /ct-arak
 ---
 
-![](@assets/site/LKS1Xs0vxGjXMY2JeLDNKrNCQ.jpg)
+A CT-vizsgálat során röntgenfelvételek készülnek a test egy-egy rétegéről. A számítógép ezekből részletes képet állít össze. Orvosa például egy sérülés után a csontok vagy a belső szervek állapotának felmérésére kérhet CT-vizsgálatot.
 
-![](@assets/site/NCC1osrRf2CZr5X4NuOaWMpIXAU.jpg)
+## Hogyan készüljön a vizsgálatra?
 
-![](@assets/site/LKS1Xs0vxGjXMY2JeLDNKrNCQ.jpg)
+A teendők attól függnek, melyik testrészt vizsgáljuk, és szükség van-e kontrasztanyagra. Foglaláskor egyeztesse a [Caring Medical Buda munkatársaival](#foglalas), hogy ehet-e vagy ihat-e a vizsgálat előtt, és mennyi időt érdemes a rendelőben töltenie.
 
-Mikor van rá szükség?
+## Mikor kapja meg a leletet?
 
-Milyen előkészületeket igényel?
-
-Mennyi ideig tart egy vizsgálat?
-
-Mikorra várható az eredmény?
-
-[Időpontfoglalás](/kapcsolat#buda)
+A szokásos leletkiadási idő **4 munkanap**. A [CT-árlistán](/ct-arak) a natív és a kontrasztanyagos vizsgálatok díját, valamint a soron kívüli leletezés feltételeit is megtalálja.

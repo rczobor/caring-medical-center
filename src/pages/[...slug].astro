@@ -33,7 +33,10 @@ const locale = localeOf(Astro.url);
 const t = ui[locale];
 const link = await linker(locale);
 const { Content } = await render(page);
-const bookings = data.bookingService ? await bookingsFor(data.bookingService.id) : [];
+const partner = data.partnerBooking;
+const bookings = partner
+  ? [{ clinic: { id: 'partner', data: partner }, url: partner.url, system: 'Medicall' }]
+  : data.bookingService ? await bookingsFor(data.bookingService.id) : [];
 const prices = data.prices
   ? (await getCollection('prices', (p) => p.data.category === data.prices?.category)).sort((a, b) => a.data.position - b.data.position)
   : [];
@@ -70,10 +73,12 @@ const clinicBookings = clinic
     )
   : [];
 const aside = bookings.length > 0 || prices.length > 0 || doctors.length > 0 || moreNews.length > 0 || clinic !== undefined;
-// Doctors bookable online, or a clinic's panel, are the page's booking panel, as on exam pages.
-const doctorBooking = bookings.length === 0 && doctors.some((d) => d.data.booking);
+// Without a dedicated booking service, a specialty leads to its doctors and reception.
+const doctorBooking = bookings.length === 0 && doctors.length > 0;
 const clinicBooking = clinicBookings.length > 0;
 const bookingPanel = bookings.length > 0 || doctorBooking || clinicBooking;
+const reception = doctorBooking ? await getEntry('clinics', 'point') : undefined;
+const contacts = bookings.length ? bookings.map(({ clinic }) => clinic.data) : reception ? [reception.data] : undefined;
 const parent = parentOf(`/${page.id}`, locale);
 // Under a section the eyebrow ("Röntgenvizsgálatok") names the page in the breadcrumbs;
 // on a top-level page it stays above the heading.
@@ -101,6 +106,22 @@ const structuredData = clinicEntry && clinic
     image={data.image && { src: data.image, alt: data.imageAlt }}
     short={nav[locale].some((item) => item.href === `/${page.id}`)}
   >
+    {
+      bookings.length > 0 && (
+        <div data-pagefind-ignore class="mt-4 flex flex-wrap items-center gap-x-4 text-mist">
+          <span class:list={[bookings.length > 1 && 'max-sm:basis-full']}>{t.page.bookableHere}</span>
+          {bookings.map(({ clinic }) => (
+            <a
+              href={`#foglalas-${clinic.id}`}
+              aria-label={t.bookingRow(clinic.data.name)}
+              class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-gold hover:underline hover:underline-offset-4 sm:text-base"
+            >
+              {clinic.data.name} <span aria-hidden="true">↓</span>
+            </a>
+          ))}
+        </div>
+      )
+    }
     {
       // A clinic's hero says where it is, when it is open and what can be booked there,
       // as its home card does; calls and online booking stay in the panel.
@@ -142,7 +163,7 @@ const structuredData = clinicEntry && clinic
     <div class="min-w-0">
       {
         fromPrices.length > 0 && (
-          <ul aria-label={t.page.fromPrices} class="mb-10 grid border-t border-ink sm:grid-cols-2 sm:gap-x-8">
+          <ul aria-label={t.page.fromPrices} class:list={['mb-10 grid border-t border-ink', fromPrices.length > 1 && 'sm:grid-cols-2 sm:gap-x-8']}>
             {fromPrices.map(({ label, page, price }) => (
               <li class="border-b border-line">
                 <a href={page} class="group flex h-full min-h-12 items-center justify-between gap-4 py-3">
@@ -203,7 +224,7 @@ const structuredData = clinicEntry && clinic
               </div>
             </section>
           )}
-          {bookings.length > 0 && <BookingPanel bookings={bookings} />}
+          {bookings.length > 0 && <BookingPanel bookings={bookings} partner={!!partner} />}
           {doctors.length > 0 && <DoctorPanel doctors={doctors} note={data.doctorsNote} booking={doctorBooking} />}
           {moreNews.length > 0 && <MoreNews articles={moreNews} />}
           {clinic && <ClinicPanel clinic={clinic} bookings={clinicBookings} />}
@@ -214,5 +235,5 @@ const structuredData = clinicEntry && clinic
 
   {bookingPanel && <BookingBar />}
   {/* Every page ends with the band; on a clinic's page that clinic is listed first. */}
-  <ClosingCta href={bookings.length || clinicBooking || doctorBooking ? '#foglalas' : link('/kapcsolat')} first={clinicEntry?.id} />
+  <ClosingCta href={bookingPanel ? '#foglalas' : link('/kapcsolat')} first={clinicEntry?.id} contacts={contacts} title={partner?.name} />
 </Base>
