@@ -19,9 +19,12 @@ const links: Record<string, string> = {};
 const examNames: Record<string, string> = {};
 for (const exam of (await getCollection('exams', inLocale(locale))).sort((a, b) => a.id.localeCompare(b.id))) {
   const service = await serviceIn(exam.data.service.id, locale);
+  // Multi-region pages also list individual scans. Their price rows name the
+  // regions included, so don't add the whole page title to every row.
+  const multiRegion = /-| (?:és|and) /i.test(exam.data.title);
   for (const ref of exam.data.prices) {
     links[ref.id] ??= examPath(service, exam);
-    examNames[ref.id] = [examNames[ref.id], exam.data.title].filter(Boolean).join(' ');
+    if (!multiRegion) examNames[ref.id] = [examNames[ref.id], exam.data.title].filter(Boolean).join(' ');
   }
 }
 ---

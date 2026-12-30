@@ -99,3 +99,28 @@ test('patients can look up X-rays by name and distinguish prices with and withou
   await expect(visible).toHaveCount(1);
   await expect(visible).toContainText('with and without contrast');
 });
+
+for (const [path, plain, combined, regions, regionName] of [
+  ['/rontgen-es-mr-arak', 'térd natív MR', 'térd natív és kontrasztos MR', 'has-kismedence MR', 'Has és kismedence'],
+  ['/en/x-ray-and-mri-prices', 'knee MRI without contrast', 'knee MRI with and without contrast', 'abdomen and pelvis MRI', 'Abdomen and pelvis'],
+] as const) {
+  test(`${plain} excludes the combined contrast exam`, async ({ page }) => {
+    await page.goto(path);
+    const search = page.locator('[data-price-filter] input');
+    const visible = page.locator('[data-price-section] li:visible');
+    await search.fill(plain);
+    await expect(visible).toHaveCount(2);
+    await expect(visible.first()).toContainText(plain, { ignoreCase: true });
+    await search.fill(combined);
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toContainText(combined, { ignoreCase: true });
+  });
+
+  test(`${regions} excludes single-region prices on the same exam page`, async ({ page }) => {
+    await page.goto(path);
+    await page.locator('[data-price-filter] input').fill(regions);
+    const visible = page.locator('[data-price-section] li:visible');
+    await expect(visible).toHaveCount(2);
+    await expect(visible).toContainText([regionName, regionName]);
+  });
+}

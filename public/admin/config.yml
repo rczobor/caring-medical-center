@@ -231,6 +231,7 @@ collections:
       - *bookingService
       - name: partnerBooking
         label: Időpontfoglalás partnerintézménynél
+        hint: Partnerintézmény megadásakor hagyja üresen a Foglalási panel mezőt.
         widget: object
         required: false
         i18n: duplicate

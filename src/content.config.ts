@@ -322,6 +322,9 @@ const site = defineCollection({
        * shown as numbered steps after the copy. A link to a priced page shows its "from" price.
        */
       pathway: z.array(z.strictObject({ title: z.string(), text: z.string(), links: z.array(link).min(1) })).min(1).optional(),
+    }).refine((page) => !(page.bookingService && page.partnerBooking), {
+      message: 'Choose either bookingService or partnerBooking, not both.',
+      path: ['partnerBooking'],
     }),
 });
 
